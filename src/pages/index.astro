@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameCard from '../components/GameCard.astro';
+import UpcomingCard from '../components/UpcomingCard.astro';
+import gamesData from '../data/games.json';
+import type { GameEntry } from '../types/game';
+
+const games = gamesData as GameEntry[];
+const featuredGames = games.filter((g) => g.status === 'live' || g.status === 'dev');
+const upcomingGames = games.filter((g) => g.status === 'upcoming');
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Playable Browser Games',
+  description: 'Original indie arcade games playable directly in modern web browsers with zero downloads or accounts.',
+  itemListElement: featuredGames.map((game, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: game.title,
+    url: `${siteUrl}/games/${game.slug}`,
+    sameAs: game.playUrl,
+    description: game.pitch,
+  })),
+};
+---
+
+<BaseLayout
+  title="browsergame.fun — Free Indie Web Arcade & Skill Games"
+  description="Play original indie browser games like Robo Climb and Stickman Duel with zero ads, downloads, or signups. Pure 60 FPS arcade gameplay directly in your browser."
+  ogImage="/images/og-home.webp"
+  ogImageAlt="browsergame.fun - Indie browser arcade featuring Robo Climb and Stickman Duel"
+  canonicalPath="/"
+  jsonLd={itemListSchema}
+>
+  <h1 class="page-headline">Small games, big stakes.</h1>
+
+  <section class="bento-grid" aria-label="Featured and upcoming games">
+    {featuredGames.map((game, idx) => (
+      <GameCard game={game} staggerIndex={idx} headingLevel="h2" />
+    ))}
+
+    {upcomingGames.map((slot, idx) => (
+      <UpcomingCard
+        pattern={slot.pattern ?? 'grid'}
+        staggerIndex={featuredGames.length + idx}
+        anchorId={idx === 0 ? 'upcoming' : undefined}
+      />
+    ))}
+  </section>
+</BaseLayout>

@@ -1,0 +1,88 @@
+---
+import type { GameEntry } from '../types/game';
+
+interface Props {
+  game: GameEntry;
+  staggerIndex?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { game, staggerIndex = 0, headingLevel = 'h2' } = Astro.props;
+const accentClass = game.accent === 'pink' ? 'game-card--pink' : 'game-card--primary';
+const isDev = game.status === 'dev';
+const isLive = game.status === 'live';
+const HeadingTag = headingLevel;
+const transitionName = `game-cover-${game.slug}`;
+---
+
+<div class="game-card-slot bento-item" style={`--stagger-index: ${staggerIndex};`}>
+  <a
+    class={`game-card ${accentClass}`}
+    href={`/games/${game.slug}`}
+    data-astro-prefetch="hover"
+    aria-label={`${game.title} — ${game.genre}${isDev ? ', in development' : ''}`}
+  >
+    <div class="game-card__surface">
+      <div class="game-card__accent-bar" aria-hidden="true"></div>
+
+      <div class="game-card__media" style={`view-transition-name: ${transitionName};`}>
+        {isDev && (
+          <span class="badge badge--dev badge--floating">In development</span>
+        )}
+
+        {game.thumbnail ? (
+          <img
+            class="game-card__img"
+            src={game.thumbnail}
+            alt={game.thumbnailAlt || `${game.title} gameplay`}
+            width={game.thumbnailWidth || 960}
+            height={game.thumbnailHeight || 720}
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <div class="game-card__placeholder" aria-hidden="true">
+            <svg width="160" height="100" viewBox="0 0 160 100" fill="none">
+              <rect x="6" y="6" width="148" height="88" rx="10" fill="#1B4639" stroke="#0B1F19" stroke-width="3" />
+              <rect x="24" y="24" width="44" height="52" rx="6" fill={game.accent === 'pink' ? '#F2A7B8' : '#FF5A1F'} stroke="#0B1F19" stroke-width="3" />
+              <circle cx="110" cy="50" r="22" fill="#F5C542" stroke="#0B1F19" stroke-width="3" />
+            </svg>
+          </div>
+        )}
+      </div>
+
+      <div class="game-card__body">
+        <div class="game-card__meta">
+          <span class="game-card__genre">{game.genre}</span>
+          {!game.mobile && (
+            <span class="badge badge--desktop">Desktop only</span>
+          )}
+        </div>
+
+        <div class="game-card__title-row">
+          <HeadingTag class="game-card__title">{game.title}</HeadingTag>
+        </div>
+
+        <p class="game-card__pitch">{game.pitch}</p>
+
+        <div class="game-card__footer">
+          {isLive ? (
+            <span class="play-cta">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                <path d="M2.5 1.8L12 7L2.5 12.2V1.8Z" />
+              </svg>
+              Play
+            </span>
+          ) : (
+            <span class="details-hint">
+              View game details
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7H11M8 4L11 7L8 10" />
+              </svg>
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  </a>
+</div>

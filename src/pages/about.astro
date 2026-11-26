@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About browsergame.fun',
+  description: 'An independent browser arcade of original, instant-play web games with zero installs or trackers.',
+  url: `${siteUrl}/about`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'browsergame.fun',
+    url: siteUrl,
+    description: 'Creator and curator of indie browser games including Robo Climb and Stickman Duel.',
+  },
+};
+---
+
+<BaseLayout
+  title="About browsergame.fun — Indie Browser Game Arcade"
+  description="Learn about browsergame.fun, an independent web arcade bringing instant-load, high-precision browser games with zero downloads, ads, or trackers."
+  canonicalPath="/about"
+  jsonLd={aboutSchema}
+>
+  <article class="prose-card">
+    <h1>About browsergame.fun</h1>
+    <p>
+      browsergame.fun is an indie arcade of original browser games. Every title is engineered to load fast and play directly in the browser with no downloads, accounts, or install steps required.
+    </p>
+    <p>
+      Featured playable arcade games:
+    </p>
+    <ul class="prose-list">
+      <li>
+        <a class="inline-link" href="https://roboclimb.browsergame.fun" target="_blank" rel="noopener noreferrer">
+          Robo Climb (roboclimb.browsergame.fun)
+        </a>
+        — 3D neon tower precision rage platformer.
+      </li>
+      <li>
+        <a class="inline-link" href="https://stickmanduel.browsergame.fun" target="_blank" rel="noopener noreferrer">
+          Stickman Duel (stickmanduel.browsergame.fun)
+        </a>
+        — 2D cinematic 60 Hz deterministic sword duel fighting game.
+      </li>
+    </ul>
+    <p>
+      More original indie browser games are actively planned and being added to the arcade bento grid.
+    </p>
+    <div>
+      <a class="btn btn--surface" href="/">Back to arcade lobby</a>
+    </div>
+  </article>
+</BaseLayout>

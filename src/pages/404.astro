@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found | browsergame.fun"
+  description="Sorry, this arcade route doesn't exist. Return to the browsergame.fun arcade lobby to play Robo Climb and Stickman Duel."
+  canonicalPath="/404"
+>
+  <article class="prose-card not-found-card">
+    <div class="not-found-code" aria-hidden="true">404</div>
+    <h1>Game Over: Page Not Found</h1>
+    <p>
+      The platform collapsed beneath you. The page you're searching for doesn't exist or has moved.
+    </p>
+    <div class="not-found-actions">
+      <a class="btn btn--primary" href="/">Back to Arcade Lobby</a>
+      <a class="btn btn--surface" href="/games/robo-climb">Robo Climb</a>
+      <a class="btn btn--surface" href="/games/stickman-duel">Stickman Duel</a>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+interface Props {
+  pattern: 'grid' | 'stripes' | 'diamonds' | 'checker';
+  staggerIndex: number;
+  anchorId?: string;
+}
+
+const { pattern, staggerIndex, anchorId } = Astro.props;
+const patternId = `pattern-${pattern}-${staggerIndex}`;
+---
+
+<div
+  class="upcoming-slot bento-item"
+  style={`--stagger-index: ${staggerIndex};`}
+  id={anchorId}
+>
+  <div class="upcoming-card">
+    <svg class="upcoming-card__pattern" aria-hidden="true" width="100%" height="100%">
+      <defs>
+        {pattern === 'grid' && (
+          <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#12352B" stroke-width="3" />
+          </pattern>
+        )}
+        {pattern === 'stripes' && (
+          <pattern id={patternId} width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="16" fill="#12352B" />
+          </pattern>
+        )}
+        {pattern === 'diamonds' && (
+          <pattern id={patternId} width="28" height="28" patternUnits="userSpaceOnUse">
+            <polygon points="14,2 26,14 14,26 2,14" fill="none" stroke="#12352B" stroke-width="2.5" />
+          </pattern>
+        )}
+        {pattern === 'checker' && (
+          <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="12" height="12" fill="#12352B" />
+            <rect x="12" y="12" width="12" height="12" fill="#12352B" />
+          </pattern>
+        )}
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+    </svg>
+
+    <span class="upcoming-card__label">Coming soon</span>
+  </div>
+</div>

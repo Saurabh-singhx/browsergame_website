@@ -1,0 +1,416 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameCard from '../../components/GameCard.astro';
+import gamesData from '../../data/games.json';
+import type { GameEntry } from '../../types/game';
+
+export function getStaticPaths() {
+  const games = (gamesData as GameEntry[]).filter(
+    (g) => g.status === 'live' || g.status === 'dev'
+  );
+  return games.map((game) => ({
+    params: { slug: game.slug },
+    props: {
+      game,
+      otherGames: games.filter((other) => other.slug !== game.slug),
+    },
+  }));
+}
+
+interface Props {
+  game: GameEntry;
+  otherGames: GameEntry[];
+}
+
+const { game, otherGames } = Astro.props;
+const isLive = game.status === 'live';
+const isDev = game.status === 'dev';
+const accentClass = game.accent === 'pink' ? 'game-stage-card--pink' : 'game-stage-card--primary';
+const playBtnClass = game.accent === 'pink' ? 'btn--pink' : 'btn--primary';
+const transitionName = `game-cover-${game.slug}`;
+const otherGame = otherGames[0];
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
+const gamePageUrl = `${siteUrl}/games/${game.slug}`;
+const gameImageUrl = `${siteUrl}${game.ogImage || game.thumbnail}`;
+
+const gameSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['VideoGame', 'WebApplication'],
+  name: game.title,
+  headline: game.pitch,
+  description: game.about,
+  genre: game.genre,
+  url: gamePageUrl,
+  sameAs: game.playUrl,
+  image: gameImageUrl,
+  gamePlatform: ['Web Browser', 'Desktop'],
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'All (Desktop browser recommended)',
+  browserRequirements: 'Requires modern web browser with HTML5, WebGL, Web Audio API, and JavaScript enabled.',
+  inLanguage: 'en',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+  },
+  author: {
+    '@type': 'Organization',
+    name: 'browsergame.fun',
+    url: siteUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'browsergame.fun',
+    url: siteUrl,
+  },
+};
+
+const breadcrumbsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: siteUrl,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Games',
+      item: `${siteUrl}/#upcoming`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: game.title,
+      item: gamePageUrl,
+    },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `How do I play ${game.title}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: game.howToPlay.join(' '),
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Is ${game.title} free to play in the browser?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Yes, ${game.title} is 100% free to play directly in your web browser with no downloads, accounts, or pop-up ads required.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Where can I play ${game.title} directly?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `You can play ${game.title} embedded on browsergame.fun or directly at ${game.playUrl}.`,
+      },
+    },
+  ],
+};
+
+const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
+const displayDomain = game.playUrl.replace(/^https?:\/\//, '');
+---
+
+<BaseLayout
+  title={`${game.title} — ${game.genre} | browsergame.fun`}
+  description={`${game.pitch} Play free directly at ${displayDomain} or in your browser.`}
+  ogImage={game.ogImage || '/images/og-home.webp'}
+  ogImageAlt={game.thumbnailAlt || `${game.title} preview`}
+  canonicalPath={`/games/${game.slug}`}
+  jsonLd={pageSchemas}
+>
+  <article class="game-page">
+    <div class="game-topbar">
+      <a class="btn btn--surface" href="/" data-astro-prefetch="hover" aria-label="Back to all games">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 7.5H3M6.5 4L3 7.5L6.5 11" />
+        </svg>
+        All games
+      </a>
+
+      {isLive && (
+        <div class="game-toolbar">
+          <a
+            class="btn btn--surface"
+            href={game.playUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${game.title} directly at ${displayDomain}`}
+          >
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 7.5V12H3V4H7.5M9.5 2.5H13V6M6.5 8.5L13 2" />
+            </svg>
+            Open {displayDomain} ↗
+          </a>
+          <button type="button" class="btn btn--surface" id="restart-btn" hidden>
+            Restart
+          </button>
+          <button type="button" class="btn btn--surface" id="fullscreen-btn" hidden>
+            Fullscreen
+          </button>
+        </div>
+      )}
+    </div>
+
+    <section class={`game-stage-card ${accentClass}`} aria-label={game.title}>
+      <div class="game-card__accent-bar" aria-hidden="true"></div>
+
+      <div class="game-stage__header">
+        <div class="game-stage__badges">
+          <span class="game-card__genre">{game.genre}</span>
+          {isDev && <span class="badge badge--dev">In development</span>}
+          {!game.mobile && <span class="badge badge--desktop">Desktop only</span>}
+        </div>
+
+        <h1 class="game-stage__title">{game.title}</h1>
+        <p class="game-stage__pitch">{game.pitch}</p>
+        {isDev && <p class="game-stage__availability">This game is in development. Explore the controls and features below.</p>}
+        {game.playUrl && (
+          <div class="game-stage__direct-link">
+            <span class="direct-link-label">Play directly at:</span>
+            <a
+              href={game.playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="direct-link-anchor"
+              aria-label={`Play ${game.title} directly at ${displayDomain}`}
+            >
+              {displayDomain}
+              <svg width="13" height="13" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 7.5V12H3V4H7.5M9.5 2.5H13V6M6.5 8.5L13 2" />
+              </svg>
+            </a>
+          </div>
+        )}
+        <details class="game-stage__more">
+          <summary>About {game.title}</summary>
+          <p class="game-stage__about">{game.about}</p>
+        </details>
+      </div>
+
+      <div
+        class="game-stage__media"
+        id="game-stage"
+        data-play-url={isLive ? game.playUrl : ''}
+        data-game-title={game.title}
+        style={`view-transition-name: ${transitionName};`}
+      >
+        <img
+          class="game-stage__cover-img"
+          src={game.thumbnail}
+          alt={game.thumbnailAlt}
+          width={game.thumbnailWidth || 960}
+          height={game.thumbnailHeight || 720}
+          loading="eager"
+          decoding="async"
+        />
+
+        {isLive && (
+          <div class="game-stage__overlay" id="play-overlay">
+            <button type="button" class={`btn ${playBtnClass}`} id="play-btn">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true">
+                <path d="M3 2L13 7.5L3 13V2Z" />
+              </svg>
+              Play {game.title}
+            </button>
+            <a
+              href={game.playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--surface play-direct-btn"
+            >
+              Open {displayDomain} ↗
+            </a>
+          </div>
+        )}
+      </div>
+
+    </section>
+
+    <section class="game-info-grid" aria-label="Controls, rules, and game details">
+      <div class="info-panel" id="controls">
+        <h2>Controls</h2>
+        {game.controlSections && game.controlSections.length > 0 ? (
+          <div class="control-sections">
+            {game.controlSections.map((section, index) => (
+              <details class="control-section" open={index === 0}>
+                <summary class="control-section__title">{section.title}</summary>
+                <dl class="controls-list">
+                  {section.bindings.map((item) => (
+                    <div class="control-row">
+                      <dt><kbd class="control-key">{item.keys}</kbd></dt>
+                      <dd class="control-action">{item.action}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            ))}
+          </div>
+        ) : (
+          <dl class="controls-list">
+            {game.controls.map((item) => (
+              <div class="control-row">
+                <dt><kbd class="control-key">{item.keys}</kbd></dt>
+                <dd class="control-action">{item.action}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+
+      <div class="info-panel">
+        <h2>How to play</h2>
+        <ol class="howto-list">
+          {game.howToPlay.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </div>
+
+      {game.gameModes && game.gameModes.length > 0 && (
+        <div class="info-panel info-panel--full">
+          <h2>Game Modes</h2>
+          <div class="detail-grid">
+            {game.gameModes.map((mode) => (
+              <div class="detail-card">
+                <div class="detail-card__header">
+                  <span class="detail-card__title">{mode.name}</span>
+                  {mode.tag && <span class="detail-card__badge">{mode.tag}</span>}
+                </div>
+                <p class="detail-card__desc">{mode.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {game.mechanics && game.mechanics.length > 0 && (
+        <div class="info-panel info-panel--full">
+          <h2>Core Mechanics & Systems</h2>
+          <div class="detail-grid">
+            {game.mechanics.map((mech) => (
+              <div class="detail-card">
+                <span class="detail-card__title">{mech.title}</span>
+                <p class="detail-card__desc">{mech.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {game.contentHighlights && (
+        <div class="info-panel info-panel--full">
+          <h2>{game.contentHighlights.title}</h2>
+          <div class="detail-grid">
+            {game.contentHighlights.items.map((item) => (
+              <div class="detail-card">
+                <div class="detail-card__header">
+                  <span class="detail-card__title">{item.name}</span>
+                  {item.badge && <span class="detail-card__badge">{item.badge}</span>}
+                </div>
+                {item.subtitle && <span class="detail-card__subtitle">{item.subtitle}</span>}
+                {item.description && <p class="detail-card__desc">{item.description}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {game.techSpecs && game.techSpecs.length > 0 && (
+        <div class="info-panel info-panel--full">
+          <h2>Technical Architecture & Engine Specs</h2>
+          <div class="tech-specs-grid">
+            {game.techSpecs.map((spec) => (
+              <div class="tech-spec-item">
+                <span class="tech-spec-label">{spec.label}</span>
+                <span class="tech-spec-value">
+                  {spec.value.startsWith('http') ? (
+                    <a
+                      href={spec.value}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="tech-spec-link"
+                    >
+                      {spec.value} ↗
+                    </a>
+                  ) : (
+                    spec.value
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    {otherGame && (
+      <section class="other-game-section" aria-label="Other game">
+        <h2>Also on browsergame.fun</h2>
+        <div class="other-game-wrap">
+          <GameCard game={otherGame} staggerIndex={0} headingLevel="h3" />
+        </div>
+      </section>
+    )}
+  </article>
+
+  {isLive && (
+    <script>
+      const stage = document.getElementById('game-stage');
+      const playBtn = document.getElementById('play-btn');
+      const restartBtn = document.getElementById('restart-btn');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      let iframeEl: HTMLIFrameElement | null = null;
+
+      if (stage && playBtn) {
+        const playUrl = stage.dataset.playUrl || '';
+        const gameTitle = stage.dataset.gameTitle || 'Game';
+
+        playBtn.addEventListener('click', () => {
+          if (!playUrl) return;
+          stage.innerHTML = '';
+          iframeEl = document.createElement('iframe');
+          iframeEl.className = 'game-stage__iframe';
+          iframeEl.src = playUrl;
+          iframeEl.title = `${gameTitle} playable game`;
+          iframeEl.allow = 'fullscreen; gamepad; autoplay';
+          iframeEl.allowFullscreen = true;
+          stage.appendChild(iframeEl);
+
+          if (restartBtn) restartBtn.hidden = false;
+          if (fullscreenBtn) fullscreenBtn.hidden = false;
+        });
+
+        restartBtn?.addEventListener('click', () => {
+          if (iframeEl && playUrl) {
+            iframeEl.src = playUrl;
+          }
+        });
+
+        fullscreenBtn?.addEventListener('click', () => {
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+          } else {
+            stage.requestFullscreen?.().catch(() => {});
+          }
+        });
+      }
+    </script>
+  )}
+</BaseLayout>

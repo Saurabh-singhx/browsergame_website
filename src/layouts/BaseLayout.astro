@@ -1,0 +1,150 @@
+---
+import '@fontsource/bricolage-grotesque/800.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonicalPath?: string;
+  type?: 'website' | 'article';
+  keywords?: string[];
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/images/og-home.webp',
+  ogImageAlt,
+  canonicalPath = Astro.url.pathname,
+  type = 'website',
+  keywords = [
+    'browser games',
+    'indie games',
+    'free web games',
+    'robo climb',
+    'stickman duel',
+    'arcade games',
+    'html5 games',
+    'no download games',
+  ],
+  jsonLd,
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const ogImageUrl = new URL(ogImage, siteUrl).toString();
+const effectiveOgAlt = ogImageAlt || title;
+
+// Base website & organization structured data
+const baseWebsiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'browsergame.fun',
+  alternateName: ['browsergame.fun Arcade', 'BrowserGame Fun'],
+  url: siteUrl,
+  description: 'An indie browser arcade. Play Robo Climb and Stickman Duel right in your browser with zero installs or ads.',
+  inLanguage: 'en',
+  publisher: {
+    '@type': 'Organization',
+    name: 'browsergame.fun',
+    url: siteUrl,
+    logo: `${siteUrl}/favicon.svg`,
+  },
+};
+
+const pageSchemas = Array.isArray(jsonLd)
+  ? jsonLd
+  : jsonLd
+  ? [jsonLd]
+  : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && keywords.length > 0 && (
+      <meta name="keywords" content={keywords.join(', ')} />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#12352B" />
+
+    <!-- Crawlability and Indexing -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="browsergame.fun" />
+    <meta name="publisher" content="browsergame.fun" />
+    <meta name="application-name" content="browsergame.fun" />
+    <meta name="apple-mobile-web-app-title" content="browsergame.fun" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="browsergame.fun" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={effectiveOgAlt} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={effectiveOgAlt} />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(baseWebsiteSchema)} />
+    {pageSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="/" aria-label="browsergame.fun home">
+          <span class="wordmark-dot" aria-hidden="true"></span>
+          <span>browsergame.fun</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a class="nav-link" href="/#upcoming">Upcoming</a>
+          <a class="nav-link" href="/about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="shell">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p class="footer-copy">browsergame.fun — indie browser arcade</p>
+        <ul class="footer-links" aria-label="Footer">
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
