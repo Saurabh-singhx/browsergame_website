@@ -126,7 +126,6 @@
       ]
     },
     "techSpecs": [
-      { "label": "Playable URL", "value": "https://roboclimb.browsergame.fun" },
       { "label": "Physics & 3D Engine", "value": "Three.js (WebGL2) & Rapier3D Kinematic Character Controller" },
       { "label": "Simulation Timestep", "value": "Fixed 60 Hz accumulator with render alpha interpolation" },
       { "label": "Procedural Audio", "value": "Web Audio API synth (16 dynamic SFX recipes, zero audio files)" },
@@ -134,7 +133,8 @@
       { "label": "Asset Footprint", "value": "0 external 3D models or textures (100% procedural geometry and shaders)" },
       { "label": "Data Persistence", "value": "Versioned localStorage schema migration with in-memory fallback" }
     ],
-    "mobile": false,
+    "highlights": ["10 Towers", "Daily Seed", "Ghost Replays"],
+    "mobile": true,
     "playUrl": "https://roboclimb.browsergame.fun",
     "thumbnail": "/images/robo-climb.webp",
     "thumbnailAlt": "Volt, a boxy cream-and-yellow robot with a tangerine visor, leaping off a yellow spring pad toward a crumbling tower platform",
@@ -295,7 +295,6 @@
       ]
     },
     "techSpecs": [
-      { "label": "Playable URL", "value": "https://stickmanduel.browsergame.fun" },
       { "label": "Simulation Engine", "value": "Pure deterministic 60 Hz fixed-point math (src/sim), zero DOM/Math.random deps" },
       { "label": "Rendering Engine", "value": "PixiJS v8 with procedural 2-bone IK skeletal rigs & Verlet spring-chain capes" },
       { "label": "Audio Engine", "value": "100% procedural Web Audio synthesizer (zero audio files downloaded)" },
@@ -303,7 +302,8 @@
       { "label": "Netcode Architecture", "value": "WebRTC PeerJS data channels with compact binary protocol & adaptive lockstep" },
       { "label": "Save & Ghost Store", "value": "Versioned localStorage schema with 50-slot ghost store & base64 replay codes" }
     ],
-    "mobile": false,
+    "highlights": ["Local 2P", "Online 1v1", "Boss Rush"],
+    "mobile": true,
     "playUrl": "https://stickmanduel.browsergame.fun",
     "thumbnail": "/images/stickman-duel.webp",
     "thumbnailAlt": "A cream-white stick-figure swordsman parrying a heavy downward slash from a dark silhouette fighter with pink and yellow impact sparks",

@@ -49,6 +49,7 @@ export interface GameEntry {
     items: ContentItem[];
   };
   techSpecs?: TechSpecItem[];
+  highlights?: string[];
   mobile: boolean;
   playUrl: string;
   thumbnail: string;
