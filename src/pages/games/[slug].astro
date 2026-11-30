@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCard from '../../components/GameCard.astro';
+import LeaderboardPanel, { type BoardTab } from '../../components/LeaderboardPanel.astro';
+import CommentsPanel from '../../components/CommentsPanel.astro';
 import gamesData from '../../data/games.json';
 import type { GameEntry } from '../../types/game';
+import type { GameId } from '../../lib/types';
 
 export function getStaticPaths() {
   const games = (gamesData as GameEntry[]).filter(
@@ -31,10 +34,94 @@ const playBtnClass = game.accent === 'pink' ? 'btn--pink' : 'btn--primary';
 const transitionName = `game-cover-${game.slug}`;
 const otherGame = otherGames[0];
 const highlights = game.highlights ?? [];
+const todayKey = new Date().toISOString().slice(0, 10);
+
+const apiGameId: GameId =
+  game.slug === 'robo-climb'
+    ? 'robo_climb'
+    : game.slug === 'stickman-duel'
+      ? 'stickman_duel'
+      : 'void_parry';
+
+const leaderboardTabs: BoardTab[] =
+  apiGameId === 'robo_climb'
+    ? [
+        { boardKey: `daily:${todayKey}`, label: 'Daily Tower' },
+        { boardKey: 'level:level01', label: 'Tower 01' },
+        { boardKey: 'level:level02', label: 'Tower 02' },
+        { boardKey: 'level:level03', label: 'Tower 03' },
+        { boardKey: 'level:level04', label: 'Tower 04' },
+        { boardKey: 'level:level05', label: 'Tower 05' },
+        { boardKey: 'level:level06', label: 'Tower 06' },
+        { boardKey: 'level:level07', label: 'Tower 07' },
+        { boardKey: 'level:level08', label: 'Tower 08' },
+        { boardKey: 'level:level09', label: 'Tower 09' },
+        { boardKey: 'level:level10', label: 'Tower 10' },
+      ]
+    : apiGameId === 'stickman_duel'
+      ? [
+          { boardKey: 'waves:alltime', label: 'Endless Waves' },
+          { boardKey: `daily:${todayKey}`, label: 'Daily Duel' },
+          { boardKey: 'bossrush:best', label: 'Boss Rush' },
+        ]
+      : [
+          { boardKey: 'map:void:score', label: 'Deep Void' },
+          { boardKey: 'map:rooftop:score', label: 'Neon Rooftop' },
+          { boardKey: 'map:desert:score', label: 'Red Canyon' },
+          { boardKey: 'map:overpass:score', label: 'Storm Overpass' },
+          { boardKey: 'map:arctic:score', label: 'Arctic Outpost' },
+        ];
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
 const gamePageUrl = `${siteUrl}/games/${game.slug}`;
 const gameImageUrl = `${siteUrl}${game.ogImage || game.thumbnail}`;
+
+const gameKeywordsMap: Record<string, string[]> = {
+  'stickman-duel': [
+    'stickman duel',
+    'stickman fighting game',
+    'sword fighting browser game',
+    'online 2 player fighting game',
+    'local 2 player keyboard game',
+    'parry combat web game',
+    'boss rush stickman game',
+    'endless waves stickman',
+    'webrtc multiplayer browser game',
+    'free stickman games unblocked',
+    '60fps 2d fighting game',
+  ],
+  'void-parry': [
+    'void parry',
+    '3d parry timing game',
+    'threejs action browser game',
+    'deflect projectiles game',
+    'rhythm parry combat game',
+    'awakened combo streak game',
+    'free 3d webgl browser game',
+    'mobile touch parry game',
+    'no download 3d arcade game',
+    'browsergame.fun void parry',
+  ],
+  'robo-climb': [
+    'robo climb',
+    'neon ascent',
+    '3d tower platformer browser game',
+    'vertical climbing rage game',
+    '3d parkour webgl game',
+    'speedrun ghost replay browser game',
+    'daily tower challenge game',
+    'rapier3d physics web game',
+    'free 3d platformer no download',
+    'mobile landscape climbing game',
+  ],
+};
+
+const pageKeywords = [
+  ...(gameKeywordsMap[game.slug] ?? [game.title.toLowerCase(), game.genre.toLowerCase()]),
+  'free browser game',
+  'play online no download',
+  'browsergame.fun',
+];
 
 const gameSchema = {
   '@context': 'https://schema.org',
@@ -43,6 +130,7 @@ const gameSchema = {
   headline: game.pitch,
   description: game.about,
   genre: game.genre,
+  keywords: pageKeywords.join(', '),
   url: gamePageUrl,
   sameAs: game.playUrl,
   image: gameImageUrl,
@@ -134,6 +222,7 @@ const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
   ogImage={game.ogImage || '/images/og-home.webp'}
   ogImageAlt={game.thumbnailAlt || `${game.title} preview`}
   canonicalPath={`/games/${game.slug}`}
+  keywords={pageKeywords}
   jsonLd={pageSchemas}
 >
   <article class={`game-page ${pageAccentClass}`}>
@@ -374,6 +463,16 @@ const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
           </div>
         </div>
       )}
+    </section>
+
+    <section class="game-community-stack" aria-label="Leaderboard and comments">
+      <LeaderboardPanel gameId={apiGameId} gameTitle={game.title} tabs={leaderboardTabs} />
+      <CommentsPanel
+        targetType="game"
+        targetId={game.slug}
+        title={`${game.title} Comments`}
+        subtitle="Synced with the standalone game website"
+      />
     </section>
 
     {otherGame && (

@@ -1,0 +1,42 @@
+---
+---
+
+<div class="player-pill-wrap" data-player-badge>
+  <button
+    type="button"
+    class="player-pill"
+    data-player-trigger
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-label="Manage player handle"
+  >
+    <span class="player-pill__avatar" data-player-avatar aria-hidden="true">?</span>
+    <span class="player-pill__name" data-player-name>Guest Player</span>
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11.5 2.5a1.8 1.8 0 0 1 2.5 2.5L5.5 13.5 2 14l.5-3.5 9-8Z" />
+    </svg>
+  </button>
+
+  <div class="player-popover" data-player-popover hidden role="dialog" aria-label="Player handle settings">
+    <h2 class="player-popover__title">Arcade Handle</h2>
+    <p class="player-popover__hint">Shared across browsergame.fun and all hosted games.</p>
+    <form class="player-popover__form" data-player-form>
+      <label class="sr-only" for="arcade-handle-input">Display handle</label>
+      <input
+        id="arcade-handle-input"
+        class="community-input"
+        type="text"
+        name="handle"
+        minlength="3"
+        maxlength="24"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="NeonClimber#4821…"
+        data-player-input
+        required
+      />
+      <div class="community-status" data-player-status aria-live="polite"></div>
+      <button type="submit" class="community-btn community-btn--sm" data-player-save>Save Handle</button>
+    </form>
+  </div>
+</div>

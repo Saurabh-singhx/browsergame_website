@@ -1,0 +1,69 @@
+---
+import type { GameId } from '../lib/types';
+
+export interface BoardTab {
+  boardKey: string;
+  label: string;
+}
+
+interface Props {
+  gameId: GameId;
+  gameTitle: string;
+  tabs: BoardTab[];
+}
+
+const { gameId, gameTitle, tabs } = Astro.props;
+---
+
+<section
+  class="community-panel"
+  data-leaderboard-panel
+  data-game-id={gameId}
+  data-tabs={JSON.stringify(tabs)}
+  aria-label={`${gameTitle} leaderboard`}
+>
+  <div class="community-panel__head">
+    <div class="community-panel__title-wrap">
+      <div class="community-panel__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+      </div>
+      <div>
+        <h2 class="community-panel__title">{gameTitle} Leaderboard</h2>
+        <p class="community-panel__sub">Top personal bests synced directly from runs</p>
+      </div>
+    </div>
+
+    <button type="button" class="community-btn community-btn--surface community-btn--sm" data-lb-refresh>
+      Refresh
+    </button>
+  </div>
+
+  <div class="lb-tabs" role="tablist" aria-label="Leaderboard boards" data-lb-tabs>
+    {tabs.map((tab, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class="lb-tab"
+        data-board-key={tab.boardKey}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+
+  <div data-lb-body aria-live="polite">
+    <div class="skeleton-stack" aria-label="Loading leaderboard…">
+      <div class="skeleton-row"></div>
+      <div class="skeleton-row"></div>
+      <div class="skeleton-row"></div>
+    </div>
+  </div>
+</section>

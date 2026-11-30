@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GameCard from '../components/GameCard.astro';
 import UpcomingCard from '../components/UpcomingCard.astro';
+import CommentsPanel from '../components/CommentsPanel.astro';
 import gamesData from '../data/games.json';
 import type { GameEntry } from '../types/game';
 
@@ -28,11 +29,26 @@ const itemListSchema = {
 ---
 
 <BaseLayout
-  title="browsergame.fun — Free Indie Web Arcade & Skill Games"
-  description="Play original indie browser games like Robo Climb and Stickman Duel with zero ads, downloads, or signups. Pure 60 FPS arcade gameplay directly in your browser."
+  title="browsergame.fun — Free Indie Browser Games & Web Arcade"
+  description="Play Stickman Duel, Void Parry, and Robo Climb free in your browser — 60 FPS indie arcade games with global leaderboards, zero downloads, and mobile touch support."
   ogImage="/images/og-home.webp"
-  ogImageAlt="browsergame.fun - Indie browser arcade featuring Robo Climb and Stickman Duel"
+  ogImageAlt="browsergame.fun - Indie browser arcade featuring Stickman Duel, Void Parry, and Robo Climb"
   canonicalPath="/"
+  keywords={[
+    'free browser games',
+    'indie browser arcade',
+    'stickman duel online',
+    'void parry 3d game',
+    'robo climb platformer',
+    'no download html5 games',
+    'webgl 3d browser games',
+    'online 2 player fighting game',
+    'parry action timing game',
+    'browser game leaderboards',
+    'mobile friendly web games',
+    '60 fps arcade games',
+    'browsergame.fun',
+  ]}
   jsonLd={itemListSchema}
 >
   <h1 class="page-headline">Small games, big stakes.</h1>
@@ -49,5 +65,14 @@ const itemListSchema = {
         anchorId={idx === 0 ? 'upcoming' : undefined}
       />
     ))}
+  </section>
+
+  <section class="portal-community" aria-label="Arcade community comments">
+    <CommentsPanel
+      targetType="site"
+      targetId="portal"
+      title="Arcade Guestbook"
+      subtitle="Talk high scores, report bugs, or suggest the next game"
+    />
   </section>
 </BaseLayout>

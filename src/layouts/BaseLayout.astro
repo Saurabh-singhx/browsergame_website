@@ -3,6 +3,8 @@ import '@fontsource/bricolage-grotesque/800.css';
 import '@fontsource/instrument-sans/400.css';
 import '@fontsource/instrument-sans/600.css';
 import '../styles/global.css';
+import '../styles/community.css';
+import PlayerBadge from '../components/PlayerBadge.astro';
 
 interface Props {
   title: string;
@@ -24,13 +26,22 @@ const {
   type = 'website',
   keywords = [
     'browser games',
-    'indie games',
-    'free web games',
-    'robo climb',
-    'stickman duel',
-    'arcade games',
-    'html5 games',
+    'free browser games',
+    'indie web games',
+    'online arcade games',
     'no download games',
+    'play in browser',
+    'stickman duel',
+    'void parry',
+    'robo climb',
+    '2 player browser games',
+    'sword fighting browser game',
+    '3d parry timing game',
+    '3d platformer web game',
+    'html5 webgl games',
+    'mobile browser games',
+    'unblocked indie games',
+    'browsergame.fun',
   ],
   jsonLd,
 } = Astro.props;
@@ -47,7 +58,7 @@ const baseWebsiteSchema = {
   name: 'browsergame.fun',
   alternateName: ['browsergame.fun Arcade', 'BrowserGame Fun'],
   url: siteUrl,
-  description: 'An indie browser arcade. Play Robo Climb and Stickman Duel right in your browser with zero installs or ads.',
+  description: 'An indie browser arcade. Play Stickman Duel, Void Parry, and Robo Climb right in your browser with zero installs or ads.',
   inLanguage: 'en',
   publisher: {
     '@type': 'Organization',
@@ -126,6 +137,7 @@ const pageSchemas = Array.isArray(jsonLd)
         <nav class="header-nav" aria-label="Primary">
           <a class="nav-link" href="/#upcoming">Upcoming</a>
           <a class="nav-link" href="/about">About</a>
+          <PlayerBadge />
         </nav>
       </div>
     </header>
@@ -146,5 +158,10 @@ const pageSchemas = Array.isArray(jsonLd)
         </ul>
       </div>
     </footer>
+
+    <script>
+      import { mountCommunityWidgets } from '../lib/communityUi';
+      mountCommunityWidgets();
+    </script>
   </body>
 </html>

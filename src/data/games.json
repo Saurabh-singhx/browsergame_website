@@ -1,206 +1,166 @@
 [
   {
-    "slug": "robo-climb",
-    "title": "Robo Climb",
-    "pitch": "Scale a punishing 3D neon tower with precision jumps, wall-to-wall hazards, and zero second chances. One bad jump can cost you everything.",
-    "genre": "3D precision climbing rage game",
-    "about": "Robo Climb is a punishing, precision 3D neon tower platformer powered by a custom Three.js WebGL2 engine, Rapier3D kinematic character physics, and an entirely procedural Web Audio synthesizer. Play as VOLT, an agile cream-and-yellow robot with an expressive tangerine visor, spring antenna, and cube-shatter death FX. Conquer 10 handcrafted vertical tower levels packed with crumbling tiles, friction-free ice, bounce spring pads, intangible fake platforms, spinning neon laser sweeper bars, and crosswind gusts. Features include variable-height jumping, coyote time, jump buffering, mid-air dash orbs, translucent ghost replay tracking, an infinite UTC-seeded daily challenge tower, and a cinematic photo mode.",
-    "controls": [
-      { "keys": "WASD / Arrow keys", "action": "Move VOLT across platforms" },
-      { "keys": "Mouse (Pointer Lock)", "action": "360° orbit camera look" },
-      { "keys": "Space (hold for height)", "action": "Variable jump" },
-      { "keys": "Left Shift", "action": "Horizontal air dash" },
-      { "keys": "R", "action": "Instant checkpoint respawn" },
-      { "keys": "Esc", "action": "Pause menu and settings" },
-      { "keys": "P (press C to capture)", "action": "Photo mode / PNG export" },
-      { "keys": "F1", "action": "Toggle debug overlay" },
-      { "keys": "F2", "action": "Toggle FreeCam noclip" }
-    ],
-    "controlSections": [
-      {
-        "title": "Primary Controls (Keyboard & Mouse)",
-        "bindings": [
-          { "keys": "WASD / Arrow keys", "action": "Run and reposition VOLT with sharp acceleration" },
-          { "keys": "Mouse (Pointer Lock)", "action": "360° third-person orbit camera control" },
-          { "keys": "Space", "action": "Variable jump (hold for maximum height, tap for short hops)" },
-          { "keys": "Left Shift", "action": "Horizontal air dash with speed trail and brief invulnerability" },
-          { "keys": "R", "action": "Instant checkpoint respawn" },
-          { "keys": "Esc", "action": "Open pause menu and settings" }
-        ]
-      },
-      {
-        "title": "Gamepad Controls",
-        "bindings": [
-          { "keys": "Left Stick", "action": "Analog movement and platform positioning" },
-          { "keys": "Right Stick", "action": "Analog orbit camera rotation" },
-          { "keys": "A / Cross", "action": "Variable jump (hold for higher arc)" },
-          { "keys": "X / Square or RB", "action": "Directional air dash" },
-          { "keys": "Y / Triangle", "action": "Instant checkpoint respawn" },
-          { "keys": "Start", "action": "Pause menu" }
-        ]
-      },
-      {
-        "title": "Shortcuts & Diagnostics",
-        "bindings": [
-          { "keys": "P", "action": "Photo mode (freeze game and hide HUD)" },
-          { "keys": "C (in Photo Mode)", "action": "Capture and export full-resolution PNG screenshot" },
-          { "keys": "F1", "action": "Debug overlay (FPS, draw calls, triangles, player state, altitude)" },
-          { "keys": "F2", "action": "FreeCam noclip (fly camera freely to inspect tower geometry)" }
-        ]
-      }
-    ],
-    "howToPlay": [
-      "Master variable jump physics: hold Space for full vertical extension (up to 2.65 units), or release early to cut your jump arc for tight ceilings.",
-      "Use coyote time (0.10s) and jump buffering (0.12s) to execute clutch leaps right off platform edges without misfiring.",
-      "Conserve your air dash for gap recovery or chain it into floating cyan Dash Orbs to reset your dash mid-air and cross massive chasms.",
-      "Identify platform hazards by their visual signatures: crumbling tiles crack and collapse under weight, low-friction ice decks carry momentum, and fake platforms emit a subtle neon flicker.",
-      "Ride moving platforms into jumps to inherit their kinetic velocity for extra launch distance.",
-      "Compete against personal best times with translucent ghost replays and test your skill on the procedural UTC Daily Tower."
-    ],
-    "gameModes": [
-      {
-        "name": "10-Level Campaign Tower",
-        "tag": "Campaign",
-        "description": "Handcrafted vertical ascension climbing from introductory ledges to the punishing, hazard-dense Summit."
-      },
-      {
-        "name": "UTC Daily Challenge Tower",
-        "tag": "Daily Seed",
-        "description": "A brand-new procedurally generated tower layout seeded deterministically each day at 00:00 UTC."
-      },
-      {
-        "name": "Ghost Replay Time Trials",
-        "tag": "Speedrun",
-        "description": "Race against your personal best translucent ghost with real-time speedrun timer and par time targets."
-      },
-      {
-        "name": "Cinematic Photo Mode",
-        "tag": "Creative",
-        "description": "Freeze action at any height, adjust orbit angles, and export crisp watermark-free PNG screenshots."
-      },
-      {
-        "name": "FreeCam Noclip Mode",
-        "tag": "Inspection",
-        "description": "Explore tower architecture, inspect platform layouts, and study jump trajectories with a free-flying camera."
-      }
-    ],
-    "mechanics": [
-      {
-        "title": "Precision Kinematic Controller",
-        "description": "Powered by Rapier3D kinematic character controller with ground snapping (0.35m), 45° slope handling, and autostep."
-      },
-      {
-        "title": "Kinetic Velocity Transfer",
-        "description": "Kinematic sine-oscillating platforms transfer realistic lateral and vertical momentum directly into VOLT's jump arcs."
-      },
-      {
-        "title": "Hazard Platform Ecosystem",
-        "description": "Crumble tiles with timed respawn, low-friction ice surfaces, vertical rocket bounce pads (19.5 impulse), and intangible fake platforms."
-      },
-      {
-        "title": "Mid-Air Dash Orbs & Wind Zones",
-        "description": "Floating cyan crystals reset air dash cooldown mid-flight, while lateral force wind volumes test aerial stabilization."
-      },
-      {
-        "title": "Trauma-Based Screen FX & Hitstop",
-        "description": "48-55ms simulation freeze-frames on hard landings and checkpoint activations, paired with chromatic aberration and bloom."
-      },
-      {
-        "title": "Dynamic Height-Reactive Web Audio",
-        "description": "Generative synthwave soundtrack that organically adds rhythm, bass, and lead layers as your altitude increases."
-      }
-    ],
-    "contentHighlights": {
-      "title": "10 Campaign Tower Levels",
-      "items": [
-        { "name": "Level 01: First Steps", "subtitle": "Learn jump height, coyote time, and air dash", "badge": "Intro" },
-        { "name": "Level 02: Neon Alley", "subtitle": "Narrow ledges and committed long jumps", "badge": "Precision" },
-        { "name": "Level 03: Glass Garden", "subtitle": "Ride momentum across shifting glass terraces", "badge": "Moving" },
-        { "name": "Level 04: Crumble Row", "subtitle": "Never hesitate on unstable neon tiles", "badge": "Hazard" },
-        { "name": "Level 05: Slip Stream", "subtitle": "Low-friction ice decks under crosswind gusts", "badge": "Friction" },
-        { "name": "Level 06: Bounce House", "subtitle": "Vertical rocket ascents via neon spring pads", "badge": "Vertical" },
-        { "name": "Level 07: Liar's Lane", "subtitle": "Watch for the flicker — trust nothing twice", "badge": "Fake Tiles" },
-        { "name": "Level 08: Spinner Spire", "subtitle": "Thread rotating laser bars and dash-orb chains", "badge": "Sweepers" },
-        { "name": "Level 09: Static Storm", "subtitle": "One checkpoint. Every hazard. Zero mercy.", "badge": "Gauntlet" },
-        { "name": "Level 10: The Summit", "subtitle": "Everything combined — conquer the neon spire", "badge": "Pinnacle" }
-      ]
-    },
-    "techSpecs": [
-      { "label": "Physics & 3D Engine", "value": "Three.js (WebGL2) & Rapier3D Kinematic Character Controller" },
-      { "label": "Simulation Timestep", "value": "Fixed 60 Hz accumulator with render alpha interpolation" },
-      { "label": "Procedural Audio", "value": "Web Audio API synth (16 dynamic SFX recipes, zero audio files)" },
-      { "label": "Visual Shaders", "value": "UnrealBloomPass, chromatic aberration, vignette, and motion ribbon trails" },
-      { "label": "Asset Footprint", "value": "0 external 3D models or textures (100% procedural geometry and shaders)" },
-      { "label": "Data Persistence", "value": "Versioned localStorage schema migration with in-memory fallback" }
-    ],
-    "highlights": ["10 Towers", "Daily Seed", "Ghost Replays"],
-    "mobile": true,
-    "playUrl": "https://roboclimb.browsergame.fun",
-    "thumbnail": "/images/robo-climb.webp",
-    "thumbnailAlt": "Volt, a boxy cream-and-yellow robot with a tangerine visor, leaping off a yellow spring pad toward a crumbling tower platform",
-    "thumbnailWidth": 960,
-    "thumbnailHeight": 720,
-    "ogImage": "/images/robo-climb-og.webp",
-    "status": "live",
-    "accent": "primary"
-  },
-  {
     "slug": "stickman-duel",
     "title": "Stickman Duel",
     "pitch": "A cinematic, 60 Hz deterministic stick-figure sword duel. Dodge, parry, guard break, and execute slow-motion cinematic finishers.",
     "genre": "2D precision sword-duel fighting game",
     "about": "Stickman Duel is a minimal, cinematic 2D sword-fighting game driven by a pure deterministic 60 Hz fixed-point simulation core and rendered with PixiJS v8. Duel as the Pale Wanderer against dark silhouette swordsmen with fluid 2-bone IK procedural stick rigs, Verlet-simulated spring capes, pooled blade slashes, and dramatic slow-motion finishers. Built with 100% procedural Web Audio featuring synthesized katana clashes, parry chimes, and adaptive generative stage music. Master 3-hit light slash chains, unblockable red-flash guard crushes, tight-window parries with slow-motion counters, guard meter breaks, and invulnerable dodge rolls across 4 parallax stages. Features Local 2-Player, 4-tier Bot AI, a 6-stage Boss Rush gauntlet, Endless Waves survival, Training Dojo with single-frame stepping and hitbox overlays, 50-slot ghost duels, and WebRTC peer-to-peer 1v1 online multiplayer.",
     "controls": [
-      { "keys": "A / D (P2: ← / →)", "action": "Spacing, footwork, and dash positioning" },
-      { "keys": "Space / C (P2: ↑ / ↓)", "action": "Jump / Low profile crouch" },
-      { "keys": "Left Click / J (P2: Numpad 1)", "action": "Light Slash (3-hit chain with cancel windows)" },
-      { "keys": "Right Click / K (P2: Numpad 2)", "action": "Heavy Slash (wall bounce on hit)" },
-      { "keys": "C + Right Click (P2: ↓ + Numpad 2)", "action": "Unblockable Red-Flash slash" },
-      { "keys": "L (P2: Numpad 3)", "action": "Hold to Block / Tap to Parry" },
-      { "keys": "Left Shift (P2: Numpad 0)", "action": "Invulnerable dodge roll / Perfect dodge" },
-      { "keys": "U (P2: Numpad 4)", "action": "Grab / Execute turtling defenders" },
-      { "keys": "E (P2: Numpad 5)", "action": "Special power (at 100% meter)" },
-      { "keys": "F1", "action": "Debug overlay (hitboxes, hurtboxes, frame data)" },
-      { "keys": "F2 / F3", "action": "Frame-step pause / Single frame advance" },
-      { "keys": "F4 / F5", "action": "Record / Playback dummy inputs" }
+      {
+        "keys": "A / D (P2: ← / →)",
+        "action": "Spacing, footwork, and dash positioning"
+      },
+      {
+        "keys": "Space / C (P2: ↑ / ↓)",
+        "action": "Jump / Low profile crouch"
+      },
+      {
+        "keys": "Left Click / J (P2: Numpad 1)",
+        "action": "Light Slash (3-hit chain with cancel windows)"
+      },
+      {
+        "keys": "Right Click / K (P2: Numpad 2)",
+        "action": "Heavy Slash (wall bounce on hit)"
+      },
+      {
+        "keys": "C + Right Click (P2: ↓ + Numpad 2)",
+        "action": "Unblockable Red-Flash slash"
+      },
+      {
+        "keys": "L (P2: Numpad 3)",
+        "action": "Hold to Block / Tap to Parry"
+      },
+      {
+        "keys": "Left Shift (P2: Numpad 0)",
+        "action": "Invulnerable dodge roll / Perfect dodge"
+      },
+      {
+        "keys": "U (P2: Numpad 4)",
+        "action": "Grab / Execute turtling defenders"
+      },
+      {
+        "keys": "E (P2: Numpad 5)",
+        "action": "Special power (at 100% meter)"
+      },
+      {
+        "keys": "F1",
+        "action": "Debug overlay (hitboxes, hurtboxes, frame data)"
+      },
+      {
+        "keys": "F2 / F3",
+        "action": "Frame-step pause / Single frame advance"
+      },
+      {
+        "keys": "F4 / F5",
+        "action": "Record / Playback dummy inputs"
+      }
     ],
     "controlSections": [
       {
         "title": "Player 1 Controls (Keyboard & Mouse)",
         "bindings": [
-          { "keys": "A / D", "action": "Spacing, neutral footwork, and positioning (Gamepad: Left Stick / D-Pad)" },
-          { "keys": "Space / C", "action": "Jump / Low profile ducking (Gamepad: A / Cross / Down)" },
-          { "keys": "Left Click / J", "action": "Light Slash 3-hit chain with cancel windows (Gamepad: X / Square)" },
-          { "keys": "Right Click / K", "action": "Heavy Slash; causes wall-bounce on counter hit (Gamepad: Y / Triangle)" },
-          { "keys": "C + Right Click / C + K", "action": "Unblockable Red-Flash attack to crack turtles (Gamepad: Down + Heavy)" },
-          { "keys": "L", "action": "Hold to block (drains guard); tap during startup for timed parry (Gamepad: LB / L1)" },
-          { "keys": "Left Shift", "action": "Dodge roll with invulnerability frames / Perfect dodge (Gamepad: B / Circle)" },
-          { "keys": "U", "action": "Unblockable grab / execute to punish turtling guards (Gamepad: RB / R1)" },
-          { "keys": "E", "action": "Unleash devastating character special at 100% meter" }
+          {
+            "keys": "A / D",
+            "action": "Spacing, neutral footwork, and positioning (Gamepad: Left Stick / D-Pad)"
+          },
+          {
+            "keys": "Space / C",
+            "action": "Jump / Low profile ducking (Gamepad: A / Cross / Down)"
+          },
+          {
+            "keys": "Left Click / J",
+            "action": "Light Slash 3-hit chain with cancel windows (Gamepad: X / Square)"
+          },
+          {
+            "keys": "Right Click / K",
+            "action": "Heavy Slash; causes wall-bounce on counter hit (Gamepad: Y / Triangle)"
+          },
+          {
+            "keys": "C + Right Click / C + K",
+            "action": "Unblockable Red-Flash attack to crack turtles (Gamepad: Down + Heavy)"
+          },
+          {
+            "keys": "L",
+            "action": "Hold to block (drains guard); tap during startup for timed parry (Gamepad: LB / L1)"
+          },
+          {
+            "keys": "Left Shift",
+            "action": "Dodge roll with invulnerability frames / Perfect dodge (Gamepad: B / Circle)"
+          },
+          {
+            "keys": "U",
+            "action": "Unblockable grab / execute to punish turtling guards (Gamepad: RB / R1)"
+          },
+          {
+            "keys": "E",
+            "action": "Unleash devastating character special at 100% meter"
+          }
         ]
       },
       {
         "title": "Player 2 Controls (Shared Keyboard)",
         "bindings": [
-          { "keys": "← / →", "action": "Move Left / Right" },
-          { "keys": "↑ / ↓", "action": "Jump / Crouch" },
-          { "keys": "Numpad 1", "action": "Light Slash (3-hit chain)" },
-          { "keys": "Numpad 2", "action": "Heavy Slash" },
-          { "keys": "↓ + Numpad 2", "action": "Unblockable Red-Flash slash" },
-          { "keys": "Numpad 3", "action": "Block (hold) / Parry (tap)" },
-          { "keys": "Numpad 0", "action": "Dodge roll / Perfect dodge" },
-          { "keys": "Numpad 4", "action": "Grab / Execute" },
-          { "keys": "Numpad 5", "action": "Special power (100% meter)" }
+          {
+            "keys": "← / →",
+            "action": "Move Left / Right"
+          },
+          {
+            "keys": "↑ / ↓",
+            "action": "Jump / Crouch"
+          },
+          {
+            "keys": "Numpad 1",
+            "action": "Light Slash (3-hit chain)"
+          },
+          {
+            "keys": "Numpad 2",
+            "action": "Heavy Slash"
+          },
+          {
+            "keys": "↓ + Numpad 2",
+            "action": "Unblockable Red-Flash slash"
+          },
+          {
+            "keys": "Numpad 3",
+            "action": "Block (hold) / Parry (tap)"
+          },
+          {
+            "keys": "Numpad 0",
+            "action": "Dodge roll / Perfect dodge"
+          },
+          {
+            "keys": "Numpad 4",
+            "action": "Grab / Execute"
+          },
+          {
+            "keys": "Numpad 5",
+            "action": "Special power (100% meter)"
+          }
         ]
       },
       {
         "title": "Training Dojo & Debug Shortcuts",
         "bindings": [
-          { "keys": "Esc", "action": "Open pause menu" },
-          { "keys": "F1", "action": "Toggle debug overlay (hitboxes, hurtboxes, pushboxes, frame data, checksum)" },
-          { "keys": "F2", "action": "Toggle frame-step pause mode (freeze simulation tick)" },
-          { "keys": "F3 or .", "action": "Advance exactly 1 simulation frame while paused" },
-          { "keys": "F4 / F5", "action": "Record / Play back P2 dummy inputs in Training Dojo" }
+          {
+            "keys": "Esc",
+            "action": "Open pause menu"
+          },
+          {
+            "keys": "F1",
+            "action": "Toggle debug overlay (hitboxes, hurtboxes, pushboxes, frame data, checksum)"
+          },
+          {
+            "keys": "F2",
+            "action": "Toggle frame-step pause mode (freeze simulation tick)"
+          },
+          {
+            "keys": "F3 or .",
+            "action": "Advance exactly 1 simulation frame while paused"
+          },
+          {
+            "keys": "F4 / F5",
+            "action": "Record / Play back P2 dummy inputs in Training Dojo"
+          }
         ]
       }
     ],
@@ -283,26 +243,93 @@
     "contentHighlights": {
       "title": "Fighter Roster & Parallax Stages",
       "items": [
-        { "name": "The Pale Wanderer (Duskblade)", "subtitle": "Golden Katana • Balanced", "description": "100 HP, 100 Guard, flowing cape, versatile neutral spacing toolkit", "badge": "Balanced" },
-        { "name": "Ash Ronin", "subtitle": "Staff & Dark Katana • Spacing", "description": "95 HP, 110 Guard, 106% speed, extended weapon reach and deceptive spacing", "badge": "Reach" },
-        { "name": "Ochre Brute", "subtitle": "Greatsword Juggernaut • Heavy", "description": "120 HP, 120 Guard, massive pushback, heavy armor, and crushing guard damage", "badge": "Heavy" },
-        { "name": "Crimson Shade", "subtitle": "Twin Daggers • Assassin", "description": "85 HP, 90 Guard, 118% speed, lightning-fast light chains and elusive dodges", "badge": "Speed" },
-        { "name": "Casket Warden", "subtitle": "Sepulcher Guardian • Tank", "description": "140 HP, 140 Guard, heavy coffin shield bludgeons, devastating unblockables", "badge": "Tank" },
-        { "name": "Stage: Ash Plain", "subtitle": "Windswept Flats", "description": "Sparse flats with distant ruined spires and warm minimalist sky", "badge": "Stage" },
-        { "name": "Stage: Dusk Dunes", "subtitle": "Desert Twilight", "description": "Orange twilight desert dunes with atmospheric dust wisps and horizon fog", "badge": "Stage" },
-        { "name": "Stage: Ruined Hall", "subtitle": "Ancient Temple", "description": "Ancient stone temple featuring destructible coffin-slab environmental hazards", "badge": "Stage" },
-        { "name": "Stage: Night Rooftop", "subtitle": "Midnight Storm", "description": "Stormy midnight city silhouette with dynamic lightning flashes and rain", "badge": "Stage" }
+        {
+          "name": "The Pale Wanderer (Duskblade)",
+          "subtitle": "Golden Katana • Balanced",
+          "description": "100 HP, 100 Guard, flowing cape, versatile neutral spacing toolkit",
+          "badge": "Balanced"
+        },
+        {
+          "name": "Ash Ronin",
+          "subtitle": "Staff & Dark Katana • Spacing",
+          "description": "95 HP, 110 Guard, 106% speed, extended weapon reach and deceptive spacing",
+          "badge": "Reach"
+        },
+        {
+          "name": "Ochre Brute",
+          "subtitle": "Greatsword Juggernaut • Heavy",
+          "description": "120 HP, 120 Guard, massive pushback, heavy armor, and crushing guard damage",
+          "badge": "Heavy"
+        },
+        {
+          "name": "Crimson Shade",
+          "subtitle": "Twin Daggers • Assassin",
+          "description": "85 HP, 90 Guard, 118% speed, lightning-fast light chains and elusive dodges",
+          "badge": "Speed"
+        },
+        {
+          "name": "Casket Warden",
+          "subtitle": "Sepulcher Guardian • Tank",
+          "description": "140 HP, 140 Guard, heavy coffin shield bludgeons, devastating unblockables",
+          "badge": "Tank"
+        },
+        {
+          "name": "Stage: Ash Plain",
+          "subtitle": "Windswept Flats",
+          "description": "Sparse flats with distant ruined spires and warm minimalist sky",
+          "badge": "Stage"
+        },
+        {
+          "name": "Stage: Dusk Dunes",
+          "subtitle": "Desert Twilight",
+          "description": "Orange twilight desert dunes with atmospheric dust wisps and horizon fog",
+          "badge": "Stage"
+        },
+        {
+          "name": "Stage: Ruined Hall",
+          "subtitle": "Ancient Temple",
+          "description": "Ancient stone temple featuring destructible coffin-slab environmental hazards",
+          "badge": "Stage"
+        },
+        {
+          "name": "Stage: Night Rooftop",
+          "subtitle": "Midnight Storm",
+          "description": "Stormy midnight city silhouette with dynamic lightning flashes and rain",
+          "badge": "Stage"
+        }
       ]
     },
     "techSpecs": [
-      { "label": "Simulation Engine", "value": "Pure deterministic 60 Hz fixed-point math (src/sim), zero DOM/Math.random deps" },
-      { "label": "Rendering Engine", "value": "PixiJS v8 with procedural 2-bone IK skeletal rigs & Verlet spring-chain capes" },
-      { "label": "Audio Engine", "value": "100% procedural Web Audio synthesizer (zero audio files downloaded)" },
-      { "label": "Asset Footprint", "value": "0 image files, 0 audio files — completely procedural runtime rendering" },
-      { "label": "Netcode Architecture", "value": "WebRTC PeerJS data channels with compact binary protocol & adaptive lockstep" },
-      { "label": "Save & Ghost Store", "value": "Versioned localStorage schema with 50-slot ghost store & base64 replay codes" }
+      {
+        "label": "Simulation Engine",
+        "value": "Pure deterministic 60 Hz fixed-point math (src/sim), zero DOM/Math.random deps"
+      },
+      {
+        "label": "Rendering Engine",
+        "value": "PixiJS v8 with procedural 2-bone IK skeletal rigs & Verlet spring-chain capes"
+      },
+      {
+        "label": "Audio Engine",
+        "value": "100% procedural Web Audio synthesizer (zero audio files downloaded)"
+      },
+      {
+        "label": "Asset Footprint",
+        "value": "0 image files, 0 audio files — completely procedural runtime rendering"
+      },
+      {
+        "label": "Netcode Architecture",
+        "value": "WebRTC PeerJS data channels with compact binary protocol & adaptive lockstep"
+      },
+      {
+        "label": "Save & Ghost Store",
+        "value": "Versioned localStorage schema with 50-slot ghost store & base64 replay codes"
+      }
     ],
-    "highlights": ["Local 2P", "Online 1v1", "Boss Rush"],
+    "highlights": [
+      "Local 2P",
+      "Online 1v1",
+      "Boss Rush"
+    ],
     "mobile": true,
     "playUrl": "https://stickmanduel.browsergame.fun",
     "thumbnail": "/images/stickman-duel.webp",
@@ -314,22 +341,432 @@
     "accent": "pink"
   },
   {
-    "slug": "upcoming-1",
-    "title": "",
-    "pitch": "",
-    "genre": "",
-    "about": "",
-    "controls": [],
-    "howToPlay": [],
-    "mobile": false,
-    "playUrl": "",
-    "thumbnail": "",
-    "thumbnailAlt": "",
-    "thumbnailWidth": 0,
-    "thumbnailHeight": 0,
-    "ogImage": "",
-    "status": "upcoming",
-    "pattern": "grid"
+    "slug": "void-parry",
+    "title": "Void Parry",
+    "pitch": "Stand your ground in a 3D cosmic arena — smash incoming projectiles on impact and awaken at an 8-parry streak.",
+    "genre": "3D Timing Action",
+    "about": "Void Parry is a precision third-person timing parry game built with Three.js and strict deterministic combat rules. Read shrinking timing rings, rotate within 70° to meet incoming asteroids, barrels, heavy meteors, and glowing Cores, build your combo multiplier up to 3.0×, and ignite Awakened form at 8 consecutive parries across 5 distinct arenas.",
+    "controls": [
+      {
+        "keys": "W A S D / Arrows",
+        "action": "Move across the arena platform"
+      },
+      {
+        "keys": "Space / J / Left Click",
+        "action": "Swing bat & parry incoming projectiles"
+      },
+      {
+        "keys": "Esc / P",
+        "action": "Pause / Resume (3-count countdown)"
+      }
+    ],
+    "controlSections": [
+      {
+        "title": "Desktop Controls (Keyboard & Mouse)",
+        "bindings": [
+          {
+            "keys": "W A S D / Arrows",
+            "action": "Move & position on the platform"
+          },
+          {
+            "keys": "Space / J / LMB",
+            "action": "Smash & time parry"
+          },
+          {
+            "keys": "Esc / P",
+            "action": "Pause / Resume"
+          }
+        ]
+      },
+      {
+        "title": "Mobile Touch Controls",
+        "bindings": [
+          {
+            "keys": "Left Half Drag",
+            "action": "Floating virtual movement joystick"
+          },
+          {
+            "keys": "SMASH Button / Right Tap",
+            "action": "Smash & time parry"
+          }
+        ]
+      }
+    ],
+    "howToPlay": [
+      "Watch the shrinking cyan timing ring around incoming projectiles and smash right as it meets the object.",
+      "Pressing slightly early (120–300 ms) blocks with chip damage and resets your streak; whiffing locks smash for 400 ms.",
+      "Turn toward incoming objects within 70° before swinging, and chain 8 parries in a row to trigger 2× Awakened form for 10 seconds."
+    ],
+    "gameModes": [
+      {
+        "name": "Endless Arena Run",
+        "tag": "Ranked",
+        "description": "Survive escalating projectile waves across 5 selectable arenas and push for top score and parry streaks."
+      },
+      {
+        "name": "Practice Dojo",
+        "tag": "Training",
+        "description": "Dial in the timing ring window with guided parries before jumping straight into a live run."
+      }
+    ],
+    "mechanics": [
+      {
+        "title": "Precision Parry & Block Windows",
+        "description": "Tight millisecond judgement windows tuned separately for desktop (120 ms early / 30 ms late) and mobile touch (140 ms / 40 ms)."
+      },
+      {
+        "title": "Awakened Overdrive (8-Streak)",
+        "description": "Eight consecutive parries ignite Awakened form for 10 seconds — doubling score and upgrading every Block into a full Parry."
+      },
+      {
+        "title": "9 Distinct Projectile Types",
+        "description": "Deflect asteroids, traffic cones, tires, signs, shards, barrels, hydrants, heavy meteors, and 5.0× Void Cores."
+      },
+      {
+        "title": "Audio & Input Calibration",
+        "description": "Built-in tap-to-beat offset calibration (-100 ms to +100 ms) and adaptive synth music layers."
+      }
+    ],
+    "contentHighlights": {
+      "title": "5 Playable Cosmic Arenas",
+      "items": [
+        {
+          "name": "Deep Void",
+          "badge": "Starter",
+          "description": "Classic dark-space grid platform with crisp cyan timing contrast."
+        },
+        {
+          "name": "Neon Rooftop",
+          "badge": "Urban",
+          "description": "Rain-slicked skyline arena with billboard glow and neon reflections."
+        },
+        {
+          "name": "Red Canyon",
+          "badge": "Desert",
+          "description": "Dusk sandstone monoliths and warm atmospheric haze."
+        },
+        {
+          "name": "Storm Overpass",
+          "badge": "Weather",
+          "description": "Lightning-lit highway deck under heavy storm clouds."
+        },
+        {
+          "name": "Arctic Outpost",
+          "badge": "Ice",
+          "description": "Frozen polar research pad beneath shimmering aurora skies."
+        }
+      ]
+    },
+    "techSpecs": [
+      {
+        "label": "3D Renderer",
+        "value": "Three.js PBR + GLB rigged character, IK bat grip, and 2D impact frame overlay"
+      },
+      {
+        "label": "Loading Strategy",
+        "value": "Instant Title Screen LCP with background Three.js & GLB preloading + chunk splitting"
+      },
+      {
+        "label": "Mobile Support",
+        "value": "Floating touch joystick, right-thumb Smash trigger, fullscreen landscape lock"
+      }
+    ],
+    "highlights": [
+      "5 Arenas",
+      "8-Streak Awaken",
+      "Mobile Ready"
+    ],
+    "mobile": true,
+    "playUrl": "https://voidparry.browsergame.fun",
+    "thumbnail": "/images/void-parry.webp",
+    "thumbnailAlt": "A hero silhouette wearing a wide-brim hat swinging a glowing cyan energy bat to parry a blazing cosmic meteor in a neon space arena",
+    "thumbnailWidth": 960,
+    "thumbnailHeight": 720,
+    "ogImage": "/images/void-parry-og.webp",
+    "status": "live",
+    "accent": "primary"
+  },
+  {
+    "slug": "robo-climb",
+    "title": "Robo Climb",
+    "pitch": "Scale a punishing 3D neon tower with precision jumps, wall-to-wall hazards, and zero second chances. One bad jump can cost you everything.",
+    "genre": "3D precision climbing rage game",
+    "about": "Robo Climb is a punishing, precision 3D neon tower platformer powered by a custom Three.js WebGL2 engine, Rapier3D kinematic character physics, and an entirely procedural Web Audio synthesizer. Play as VOLT, an agile cream-and-yellow robot with an expressive tangerine visor, spring antenna, and cube-shatter death FX. Conquer 10 handcrafted vertical tower levels packed with crumbling tiles, friction-free ice, bounce spring pads, intangible fake platforms, spinning neon laser sweeper bars, and crosswind gusts. Features include variable-height jumping, coyote time, jump buffering, mid-air dash orbs, translucent ghost replay tracking, an infinite UTC-seeded daily challenge tower, and a cinematic photo mode.",
+    "controls": [
+      {
+        "keys": "WASD / Arrow keys",
+        "action": "Move VOLT across platforms"
+      },
+      {
+        "keys": "Mouse (Pointer Lock)",
+        "action": "360° orbit camera look"
+      },
+      {
+        "keys": "Space (hold for height)",
+        "action": "Variable jump"
+      },
+      {
+        "keys": "Left Shift",
+        "action": "Horizontal air dash"
+      },
+      {
+        "keys": "R",
+        "action": "Instant checkpoint respawn"
+      },
+      {
+        "keys": "Esc",
+        "action": "Pause menu and settings"
+      },
+      {
+        "keys": "P (press C to capture)",
+        "action": "Photo mode / PNG export"
+      },
+      {
+        "keys": "F1",
+        "action": "Toggle debug overlay"
+      },
+      {
+        "keys": "F2",
+        "action": "Toggle FreeCam noclip"
+      }
+    ],
+    "controlSections": [
+      {
+        "title": "Primary Controls (Keyboard & Mouse)",
+        "bindings": [
+          {
+            "keys": "WASD / Arrow keys",
+            "action": "Run and reposition VOLT with sharp acceleration"
+          },
+          {
+            "keys": "Mouse (Pointer Lock)",
+            "action": "360° third-person orbit camera control"
+          },
+          {
+            "keys": "Space",
+            "action": "Variable jump (hold for maximum height, tap for short hops)"
+          },
+          {
+            "keys": "Left Shift",
+            "action": "Horizontal air dash with speed trail and brief invulnerability"
+          },
+          {
+            "keys": "R",
+            "action": "Instant checkpoint respawn"
+          },
+          {
+            "keys": "Esc",
+            "action": "Open pause menu and settings"
+          }
+        ]
+      },
+      {
+        "title": "Gamepad Controls",
+        "bindings": [
+          {
+            "keys": "Left Stick",
+            "action": "Analog movement and platform positioning"
+          },
+          {
+            "keys": "Right Stick",
+            "action": "Analog orbit camera rotation"
+          },
+          {
+            "keys": "A / Cross",
+            "action": "Variable jump (hold for higher arc)"
+          },
+          {
+            "keys": "X / Square or RB",
+            "action": "Directional air dash"
+          },
+          {
+            "keys": "Y / Triangle",
+            "action": "Instant checkpoint respawn"
+          },
+          {
+            "keys": "Start",
+            "action": "Pause menu"
+          }
+        ]
+      },
+      {
+        "title": "Shortcuts & Diagnostics",
+        "bindings": [
+          {
+            "keys": "P",
+            "action": "Photo mode (freeze game and hide HUD)"
+          },
+          {
+            "keys": "C (in Photo Mode)",
+            "action": "Capture and export full-resolution PNG screenshot"
+          },
+          {
+            "keys": "F1",
+            "action": "Debug overlay (FPS, draw calls, triangles, player state, altitude)"
+          },
+          {
+            "keys": "F2",
+            "action": "FreeCam noclip (fly camera freely to inspect tower geometry)"
+          }
+        ]
+      }
+    ],
+    "howToPlay": [
+      "Master variable jump physics: hold Space for full vertical extension (up to 2.65 units), or release early to cut your jump arc for tight ceilings.",
+      "Use coyote time (0.10s) and jump buffering (0.12s) to execute clutch leaps right off platform edges without misfiring.",
+      "Conserve your air dash for gap recovery or chain it into floating cyan Dash Orbs to reset your dash mid-air and cross massive chasms.",
+      "Identify platform hazards by their visual signatures: crumbling tiles crack and collapse under weight, low-friction ice decks carry momentum, and fake platforms emit a subtle neon flicker.",
+      "Ride moving platforms into jumps to inherit their kinetic velocity for extra launch distance.",
+      "Compete against personal best times with translucent ghost replays and test your skill on the procedural UTC Daily Tower."
+    ],
+    "gameModes": [
+      {
+        "name": "10-Level Campaign Tower",
+        "tag": "Campaign",
+        "description": "Handcrafted vertical ascension climbing from introductory ledges to the punishing, hazard-dense Summit."
+      },
+      {
+        "name": "UTC Daily Challenge Tower",
+        "tag": "Daily Seed",
+        "description": "A brand-new procedurally generated tower layout seeded deterministically each day at 00:00 UTC."
+      },
+      {
+        "name": "Ghost Replay Time Trials",
+        "tag": "Speedrun",
+        "description": "Race against your personal best translucent ghost with real-time speedrun timer and par time targets."
+      },
+      {
+        "name": "Cinematic Photo Mode",
+        "tag": "Creative",
+        "description": "Freeze action at any height, adjust orbit angles, and export crisp watermark-free PNG screenshots."
+      },
+      {
+        "name": "FreeCam Noclip Mode",
+        "tag": "Inspection",
+        "description": "Explore tower architecture, inspect platform layouts, and study jump trajectories with a free-flying camera."
+      }
+    ],
+    "mechanics": [
+      {
+        "title": "Precision Kinematic Controller",
+        "description": "Powered by Rapier3D kinematic character controller with ground snapping (0.35m), 45° slope handling, and autostep."
+      },
+      {
+        "title": "Kinetic Velocity Transfer",
+        "description": "Kinematic sine-oscillating platforms transfer realistic lateral and vertical momentum directly into VOLT's jump arcs."
+      },
+      {
+        "title": "Hazard Platform Ecosystem",
+        "description": "Crumble tiles with timed respawn, low-friction ice surfaces, vertical rocket bounce pads (19.5 impulse), and intangible fake platforms."
+      },
+      {
+        "title": "Mid-Air Dash Orbs & Wind Zones",
+        "description": "Floating cyan crystals reset air dash cooldown mid-flight, while lateral force wind volumes test aerial stabilization."
+      },
+      {
+        "title": "Trauma-Based Screen FX & Hitstop",
+        "description": "48-55ms simulation freeze-frames on hard landings and checkpoint activations, paired with chromatic aberration and bloom."
+      },
+      {
+        "title": "Dynamic Height-Reactive Web Audio",
+        "description": "Generative synthwave soundtrack that organically adds rhythm, bass, and lead layers as your altitude increases."
+      }
+    ],
+    "contentHighlights": {
+      "title": "10 Campaign Tower Levels",
+      "items": [
+        {
+          "name": "Level 01: First Steps",
+          "subtitle": "Learn jump height, coyote time, and air dash",
+          "badge": "Intro"
+        },
+        {
+          "name": "Level 02: Neon Alley",
+          "subtitle": "Narrow ledges and committed long jumps",
+          "badge": "Precision"
+        },
+        {
+          "name": "Level 03: Glass Garden",
+          "subtitle": "Ride momentum across shifting glass terraces",
+          "badge": "Moving"
+        },
+        {
+          "name": "Level 04: Crumble Row",
+          "subtitle": "Never hesitate on unstable neon tiles",
+          "badge": "Hazard"
+        },
+        {
+          "name": "Level 05: Slip Stream",
+          "subtitle": "Low-friction ice decks under crosswind gusts",
+          "badge": "Friction"
+        },
+        {
+          "name": "Level 06: Bounce House",
+          "subtitle": "Vertical rocket ascents via neon spring pads",
+          "badge": "Vertical"
+        },
+        {
+          "name": "Level 07: Liar's Lane",
+          "subtitle": "Watch for the flicker — trust nothing twice",
+          "badge": "Fake Tiles"
+        },
+        {
+          "name": "Level 08: Spinner Spire",
+          "subtitle": "Thread rotating laser bars and dash-orb chains",
+          "badge": "Sweepers"
+        },
+        {
+          "name": "Level 09: Static Storm",
+          "subtitle": "One checkpoint. Every hazard. Zero mercy.",
+          "badge": "Gauntlet"
+        },
+        {
+          "name": "Level 10: The Summit",
+          "subtitle": "Everything combined — conquer the neon spire",
+          "badge": "Pinnacle"
+        }
+      ]
+    },
+    "techSpecs": [
+      {
+        "label": "Physics & 3D Engine",
+        "value": "Three.js (WebGL2) & Rapier3D Kinematic Character Controller"
+      },
+      {
+        "label": "Simulation Timestep",
+        "value": "Fixed 60 Hz accumulator with render alpha interpolation"
+      },
+      {
+        "label": "Procedural Audio",
+        "value": "Web Audio API synth (16 dynamic SFX recipes, zero audio files)"
+      },
+      {
+        "label": "Visual Shaders",
+        "value": "UnrealBloomPass, chromatic aberration, vignette, and motion ribbon trails"
+      },
+      {
+        "label": "Asset Footprint",
+        "value": "0 external 3D models or textures (100% procedural geometry and shaders)"
+      },
+      {
+        "label": "Data Persistence",
+        "value": "Versioned localStorage schema migration with in-memory fallback"
+      }
+    ],
+    "highlights": [
+      "10 Towers",
+      "Daily Seed",
+      "Ghost Replays"
+    ],
+    "mobile": true,
+    "playUrl": "https://roboclimb.browsergame.fun",
+    "thumbnail": "/images/robo-climb.webp",
+    "thumbnailAlt": "Volt, a boxy cream-and-yellow robot with a tangerine visor, leaping off a yellow spring pad toward a crumbling tower platform",
+    "thumbnailWidth": 960,
+    "thumbnailHeight": 720,
+    "ogImage": "/images/robo-climb-og.webp",
+    "status": "live",
+    "accent": "primary"
   },
   {
     "slug": "upcoming-2",
