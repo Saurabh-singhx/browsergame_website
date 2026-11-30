@@ -1,11 +1,9 @@
 import type {
-  ActivityEventPayload,
   CommentItem,
   CommentTargetType,
   GameId,
   LeaderboardResponse,
   PlayerProfile,
-  RecentActivityItem,
 } from './types';
 
 export interface ValidationIssue {
@@ -73,31 +71,24 @@ export class BgClient {
     });
   }
 
-  getLeaderboard(gameId: GameId, boardKey: string, limit = 50): Promise<LeaderboardResponse> {
-    const params = new URLSearchParams({ limit: String(limit) });
+  getLeaderboard(
+    gameId: GameId,
+    boardKey: string,
+    limit = 10,
+    offset = 0,
+  ): Promise<LeaderboardResponse> {
+    const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
     return this.request(
       `/v1/leaderboards/${encodeURIComponent(gameId)}/${encodeURIComponent(boardKey)}?${params}`,
     );
-  }
-
-  trackActivity(events: ActivityEventPayload[]): Promise<{ ok: boolean; inserted: number }> {
-    return this.request('/v1/activity/batch', {
-      method: 'POST',
-      body: JSON.stringify({ events }),
-    });
-  }
-
-  getRecentActivity(gameId?: GameId, limit = 20): Promise<{ items: RecentActivityItem[] }> {
-    const params = new URLSearchParams({ limit: String(limit) });
-    if (gameId) params.set('gameId', gameId);
-    return this.request(`/v1/activity/recent?${params}`);
   }
 
   getComments(
     targetType: CommentTargetType,
     targetId: string,
     cursor?: number | null,
-    limit = 20,
+    limit = 15,
+    filterTargetId?: string | null,
   ): Promise<{ items: CommentItem[]; nextCursor: number | null }> {
     const params = new URLSearchParams({
       targetType,
@@ -105,11 +96,12 @@ export class BgClient {
       limit: String(limit),
     });
     if (cursor != null) params.set('cursor', String(cursor));
+    if (filterTargetId) params.set('filterTargetId', filterTargetId);
     return this.request(`/v1/comments?${params}`);
   }
 
   postComment(input: {
-    targetType: CommentTargetType;
+    targetType: 'game' | 'site';
     targetId: string;
     body: string;
     parentId?: string;

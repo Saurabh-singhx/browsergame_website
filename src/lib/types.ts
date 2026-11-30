@@ -1,5 +1,5 @@
 export type GameId = 'robo_climb' | 'stickman_duel' | 'void_parry';
-export type CommentTargetType = 'game' | 'site';
+export type CommentTargetType = 'game' | 'site' | 'all';
 
 export interface PlayerProfile {
   id: string;
@@ -23,31 +23,15 @@ export interface LeaderboardResponse {
   sortDir: 'asc' | 'desc';
   entries: LeaderboardEntry[];
   me: LeaderboardEntry | null;
-}
-
-export interface ActivityEventPayload {
-  gameId: GameId;
-  eventType: 'run_start' | 'run_finish' | 'milestone' | 'match_end';
-  mode: string;
-  durationMs?: number;
-  scoreValue?: number;
-  metadata?: Record<string, string | number | boolean>;
-}
-
-export interface RecentActivityItem {
-  id: string;
-  gameId: string;
-  eventType: string;
-  mode: string;
-  durationMs: number | null;
-  scoreValue: number | null;
-  playerHandle: string;
-  createdAt: number;
+  total: number;
+  offset: number;
+  limit: number;
+  hasMore: boolean;
 }
 
 export interface CommentItem {
   id: string;
-  targetType: CommentTargetType;
+  targetType: 'game' | 'site';
   targetId: string;
   parentId: string | null;
   playerId: string;

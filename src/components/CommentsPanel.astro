@@ -15,6 +15,7 @@ const {
   subtitle = 'Synced across browsergame.fun and the game site',
 } = Astro.props;
 const inputId = `comment-input-${targetType}-${targetId}`;
+const isAllMode = targetType === 'all';
 ---
 
 <section
@@ -38,10 +39,32 @@ const inputId = `comment-input-${targetType}-${targetId}`;
     </div>
   </div>
 
+  {isAllMode && (
+    <div class="lb-tabs" role="tablist" aria-label="Filter comments by game" data-comment-filters>
+      <button type="button" role="tab" class="lb-tab" data-filter-target="" aria-selected="true">All Games</button>
+      <button type="button" role="tab" class="lb-tab" data-filter-target="stickman-duel" aria-selected="false">Stickman Duel</button>
+      <button type="button" role="tab" class="lb-tab" data-filter-target="void-parry" aria-selected="false">Void Parry</button>
+      <button type="button" role="tab" class="lb-tab" data-filter-target="robo-climb" aria-selected="false">Robo Climb</button>
+      <button type="button" role="tab" class="lb-tab" data-filter-target="portal" aria-selected="false">Arcade</button>
+    </div>
+  )}
+
   <form class="comment-composer" data-comment-form>
     <div class="comment-composer__meta">
-      <span data-comment-author>Posting as Guest</span>
-      <span>Plain text only · No links</span>
+      <span class="comment-composer__author" data-comment-author>Posting as Guest</span>
+      {isAllMode ? (
+        <label style="display:inline-flex;align-items:center;gap:6px;">
+          <span>Tag:</span>
+          <select class="community-select" data-comment-post-target aria-label="Game tag for new comment">
+            <option value="portal">Arcade (General)</option>
+            <option value="stickman-duel">Stickman Duel</option>
+            <option value="void-parry">Void Parry</option>
+            <option value="robo-climb">Robo Climb</option>
+          </select>
+        </label>
+      ) : (
+        <span>Plain text only · No links</span>
+      )}
     </div>
     <label class="sr-only" for={inputId}>Write a comment</label>
     <textarea
