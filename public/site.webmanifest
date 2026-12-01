@@ -1,7 +1,7 @@
 {
   "name": "browsergame.fun",
   "short_name": "browsergame",
-  "description": "An indie browser arcade. Play Robo Climb and Stickman Duel right in your browser.",
+  "description": "An indie browser arcade. Play Stickman Duel, Void Parry, and Robo Climb right in your browser.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#12352B",

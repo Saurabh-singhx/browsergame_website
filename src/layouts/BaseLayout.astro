@@ -14,6 +14,7 @@ interface Props {
   canonicalPath?: string;
   type?: 'website' | 'article';
   keywords?: string[];
+  noindex?: boolean;
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
 }
 
@@ -24,6 +25,7 @@ const {
   ogImageAlt,
   canonicalPath = Astro.url.pathname,
   type = 'website',
+  noindex = false,
   keywords = [
     'browser games',
     'free browser games',
@@ -47,9 +49,13 @@ const {
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
-const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = new URL(normalizedPath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 const effectiveOgAlt = ogImageAlt || title;
+const robotsContent = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 // Base website & organization structured data
 const baseWebsiteSchema = {
@@ -57,13 +63,13 @@ const baseWebsiteSchema = {
   '@type': 'WebSite',
   name: 'browsergame.fun',
   alternateName: ['browsergame.fun Arcade', 'BrowserGame Fun'],
-  url: siteUrl,
+  url: `${siteUrl}/`,
   description: 'An indie browser arcade. Play Stickman Duel, Void Parry, and Robo Climb right in your browser with zero installs or ads.',
   inLanguage: 'en',
   publisher: {
     '@type': 'Organization',
     name: 'browsergame.fun',
-    url: siteUrl,
+    url: `${siteUrl}/`,
     logo: `${siteUrl}/favicon.svg`,
   },
 };
@@ -85,14 +91,14 @@ const pageSchemas = Array.isArray(jsonLd)
     {keywords && keywords.length > 0 && (
       <meta name="keywords" content={keywords.join(', ')} />
     )}
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#12352B" />
 
     <!-- Crawlability and Indexing -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={robotsContent} />
+    <meta name="googlebot" content={robotsContent} />
     <meta name="author" content="browsergame.fun" />
     <meta name="publisher" content="browsergame.fun" />
     <meta name="application-name" content="browsergame.fun" />
@@ -136,7 +142,7 @@ const pageSchemas = Array.isArray(jsonLd)
         </a>
         <nav class="header-nav" aria-label="Primary">
           <a class="nav-link" href="/#upcoming">Upcoming</a>
-          <a class="nav-link" href="/about">About</a>
+          <a class="nav-link" href="/about/">About</a>
           <PlayerBadge />
         </nav>
       </div>
@@ -152,9 +158,9 @@ const pageSchemas = Array.isArray(jsonLd)
       <div class="shell footer-inner">
         <p class="footer-copy">browsergame.fun — indie browser arcade</p>
         <ul class="footer-links" aria-label="Footer">
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
         </ul>
       </div>
     </footer>

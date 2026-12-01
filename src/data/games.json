@@ -27,7 +27,7 @@
         "action": "Unblockable Red-Flash slash"
       },
       {
-        "keys": "L (P2: Numpad 3)",
+        "keys": "Q (P2: Numpad 3)",
         "action": "Hold to Block / Tap to Parry"
       },
       {
@@ -80,7 +80,7 @@
             "action": "Unblockable Red-Flash attack to crack turtles (Gamepad: Down + Heavy)"
           },
           {
-            "keys": "L",
+            "keys": "Q",
             "action": "Hold to block (drains guard); tap during startup for timed parry (Gamepad: LB / L1)"
           },
           {
@@ -165,7 +165,7 @@
       }
     ],
     "howToPlay": [
-      "Watch opponent blade startup: tap Parry (L) inside the active telegraph window to stagger the attacker, trigger a slow-motion flash, and open a free counter window.",
+      "Watch opponent blade startup: tap Parry (Q) inside the active telegraph window to stagger the attacker, trigger a slow-motion flash, and open a free counter window.",
       "Manage your Guard Meter: holding block protects your HP but drains guard. If your guard breaks, you suffer heavy stun and become vulnerable to instant execution.",
       "Punish defensive turtles: when an opponent refuses to lower their guard, execute a Grab (U) or charge an Unblockable Red-Flash slash (C + K).",
       "Utilize dodge roll invulnerability frames to pass through wide heavy slashes and strike opponents from behind.",

@@ -73,7 +73,7 @@ const leaderboardTabs: BoardTab[] =
         ];
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
-const gamePageUrl = `${siteUrl}/games/${game.slug}`;
+const gamePageUrl = `${siteUrl}/games/${game.slug}/`;
 const gameImageUrl = `${siteUrl}${game.ogImage || game.thumbnail}`;
 
 const gameKeywordsMap: Record<string, string[]> = {
@@ -165,17 +165,11 @@ const breadcrumbsSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: siteUrl,
+      item: `${siteUrl}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
-      name: 'Games',
-      item: `${siteUrl}/#upcoming`,
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
       name: game.title,
       item: gamePageUrl,
     },
@@ -221,7 +215,7 @@ const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
   description={`${game.pitch} Play free in your browser with zero downloads.`}
   ogImage={game.ogImage || '/images/og-home.webp'}
   ogImageAlt={game.thumbnailAlt || `${game.title} preview`}
-  canonicalPath={`/games/${game.slug}`}
+  canonicalPath={`/games/${game.slug}/`}
   keywords={pageKeywords}
   jsonLd={pageSchemas}
 >

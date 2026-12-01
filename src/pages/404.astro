@@ -4,8 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="404 — Page Not Found | browsergame.fun"
-  description="Sorry, this arcade route doesn't exist. Return to the browsergame.fun arcade lobby to play Robo Climb and Stickman Duel."
-  canonicalPath="/404"
+  description="Sorry, this arcade route doesn't exist. Return to the browsergame.fun arcade lobby to play Stickman Duel, Void Parry, and Robo Climb."
+  canonicalPath="/404/"
+  noindex={true}
 >
   <article class="prose-card not-found-card">
     <div class="not-found-code" aria-hidden="true">404</div>
@@ -15,8 +16,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
     <div class="not-found-actions">
       <a class="btn btn--primary" href="/">Back to Arcade Lobby</a>
-      <a class="btn btn--surface" href="/games/robo-climb">Robo Climb</a>
-      <a class="btn btn--surface" href="/games/stickman-duel">Stickman Duel</a>
+      <a class="btn btn--surface" href="/games/stickman-duel/">Stickman Duel</a>
+      <a class="btn btn--surface" href="/games/void-parry/">Void Parry</a>
+      <a class="btn btn--surface" href="/games/robo-climb/">Robo Climb</a>
     </div>
   </article>
 </BaseLayout>

@@ -8,12 +8,12 @@ const aboutSchema = {
   '@type': 'AboutPage',
   name: 'About browsergame.fun',
   description: 'An independent browser arcade of original, instant-play web games with zero installs or trackers.',
-  url: `${siteUrl}/about`,
+  url: `${siteUrl}/about/`,
   mainEntity: {
     '@type': 'Organization',
     name: 'browsergame.fun',
-    url: siteUrl,
-    description: 'Creator and curator of indie browser games including Robo Climb and Stickman Duel.',
+    url: `${siteUrl}/`,
+    description: 'Creator and curator of indie browser games including Stickman Duel, Void Parry, and Robo Climb.',
   },
 };
 ---
@@ -21,7 +21,7 @@ const aboutSchema = {
 <BaseLayout
   title="About browsergame.fun — Indie Browser Game Arcade"
   description="Learn about browsergame.fun, an independent web arcade bringing instant-load, high-precision browser games with zero downloads, ads, or trackers."
-  canonicalPath="/about"
+  canonicalPath="/about/"
   jsonLd={aboutSchema}
 >
   <article class="prose-card">
@@ -34,16 +34,22 @@ const aboutSchema = {
     </p>
     <ul class="prose-list">
       <li>
-        <a class="inline-link" href="https://roboclimb.browsergame.fun" target="_blank" rel="noopener noreferrer">
-          Robo Climb (roboclimb.browsergame.fun)
-        </a>
-        — 3D neon tower precision rage platformer.
-      </li>
-      <li>
         <a class="inline-link" href="https://stickmanduel.browsergame.fun" target="_blank" rel="noopener noreferrer">
           Stickman Duel (stickmanduel.browsergame.fun)
         </a>
         — 2D cinematic 60 Hz deterministic sword duel fighting game.
+      </li>
+      <li>
+        <a class="inline-link" href="https://voidparry.browsergame.fun" target="_blank" rel="noopener noreferrer">
+          Void Parry (voidparry.browsergame.fun)
+        </a>
+        — 3D precision timing parry action game across 5 cosmic arenas.
+      </li>
+      <li>
+        <a class="inline-link" href="https://roboclimb.browsergame.fun" target="_blank" rel="noopener noreferrer">
+          Robo Climb (roboclimb.browsergame.fun)
+        </a>
+        — 3D neon tower precision rage platformer.
       </li>
     </ul>
     <p>
