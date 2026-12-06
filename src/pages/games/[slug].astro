@@ -176,38 +176,7 @@ const breadcrumbsSchema = {
   ],
 };
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: `How do I play ${game.title}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: game.howToPlay.join(' '),
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `Is ${game.title} free to play in the browser?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `Yes, ${game.title} is 100% free to play directly in your web browser with no downloads, accounts, or pop-up ads required.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `Where can I play ${game.title} directly?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `You can play ${game.title} inline on browsergame.fun or directly at ${game.playUrl}.`,
-      },
-    },
-  ],
-};
-
-const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
+const pageSchemas = [gameSchema, breadcrumbsSchema];
 ---
 
 <BaseLayout
@@ -494,10 +463,11 @@ const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
 
       if (stage && (playBtn || stageTrigger)) {
         const playUrl = stage.dataset.playUrl || '';
+        const embedUrl = playUrl ? (playUrl.includes('?') ? `${playUrl}&embed=1` : `${playUrl}?embed=1`) : '';
         const gameTitle = stage.dataset.gameTitle || 'Game';
 
         const launchInline = () => {
-          if (!playUrl) return;
+          if (!embedUrl) return;
           if (launched && iframeEl) {
             stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             iframeEl.focus();
@@ -507,7 +477,7 @@ const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
           stage.innerHTML = '';
           iframeEl = document.createElement('iframe');
           iframeEl.className = 'game-stage__iframe';
-          iframeEl.src = playUrl;
+          iframeEl.src = embedUrl;
           iframeEl.title = `${gameTitle} playable game`;
           iframeEl.allow = 'fullscreen; gamepad; autoplay';
           iframeEl.allowFullscreen = true;
@@ -526,8 +496,8 @@ const pageSchemas = [gameSchema, breadcrumbsSchema, faqSchema];
         stageTrigger?.addEventListener('click', launchInline);
 
         restartBtn?.addEventListener('click', () => {
-          if (iframeEl && playUrl) {
-            iframeEl.src = playUrl;
+          if (iframeEl && embedUrl) {
+            iframeEl.src = embedUrl;
           }
         });
 
