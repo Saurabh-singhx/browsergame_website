@@ -331,7 +331,7 @@
       "Boss Rush"
     ],
     "mobile": true,
-    "playUrl": "https://stickmanduel.browsergame.fun",
+    "playUrl": "https://stickmanduel.browsergame.fun/",
     "thumbnail": "/images/stickman-duel.webp",
     "thumbnailAlt": "A cream-white stick-figure swordsman parrying a heavy downward slash from a dark silhouette fighter with pink and yellow impact sparks",
     "thumbnailWidth": 960,
@@ -477,7 +477,7 @@
       "Mobile Ready"
     ],
     "mobile": true,
-    "playUrl": "https://voidparry.browsergame.fun",
+    "playUrl": "https://voidparry.browsergame.fun/",
     "thumbnail": "/images/void-parry.webp",
     "thumbnailAlt": "A hero silhouette wearing a wide-brim hat swinging a glowing cyan energy bat to parry a blazing cosmic meteor in a neon space arena",
     "thumbnailWidth": 960,
@@ -759,7 +759,7 @@
       "Ghost Replays"
     ],
     "mobile": true,
-    "playUrl": "https://roboclimb.browsergame.fun",
+    "playUrl": "https://roboclimb.browsergame.fun/",
     "thumbnail": "/images/robo-climb.webp",
     "thumbnailAlt": "Volt, a boxy cream-and-yellow robot with a tangerine visor, leaping off a yellow spring pad toward a crumbling tower platform",
     "thumbnailWidth": 960,

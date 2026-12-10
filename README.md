@@ -21,7 +21,7 @@ Fast, lightweight indie browser arcade portal built with **Astro 4**, **TypeScri
 - **Data-Driven Game Catalog (`src/data/games.json`):** Single source of truth driving homepage bento cards, `/games/[slug]/` detail pages, controls tables, mechanics breakdowns, technical specs, and structured metadata (`live`, `dev`, and `upcoming` states).
 - **Click-to-Load Embedded Player:** Responsive iframe player on each game page with fullscreen toggle, instant restart, mobile capability badges, and direct subdomain launch links.
 - **Global Leaderboards & Community Threads:** Client-side integration (`src/lib/bgClient.ts`, `src/lib/communityUi.ts`) with `api.browsergame.fun` supporting player handles, deterministic SVG avatars (`src/lib/avatars.ts`), per-game leaderboard tabs, and paginated Reddit-style comment threads on both game pages and the home hub.
-- **Static Site Generation & SEO:** Self-referencing canonical trailing-slash URLs, automated XML sitemap via `@astrojs/sitemap`, `noindex` custom `404.html`, Open Graph & Twitter Card previews (1200×630), semantic HTML5 landmarks, WCAG AA contrast, and Schema.org JSON-LD (`WebSite`, `Organization`, `ItemList`, `VideoGame`, `WebApplication`, `BreadcrumbList`, `FAQPage`, `AboutPage`, `ContactPage`).
+- **Static Site Generation & SEO:** Self-referencing canonical trailing-slash URLs, automated XML sitemap via `@astrojs/sitemap`, `noindex` custom `404.html` and utility routes (`/contact/`, `/privacy/`), Open Graph & Twitter Card previews (1200×630), semantic HTML5 landmarks, WCAG AA contrast, and Schema.org JSON-LD (`WebSite`, `Organization`, `ItemList`, `VideoGame`, `WebApplication`, `BreadcrumbList`, `AboutPage`, `ContactPage`).
 
 ---
 

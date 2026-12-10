@@ -32,7 +32,6 @@ const accentClass = game.accent === 'pink' ? 'game-stage-card--pink' : 'game-sta
 const pageAccentClass = game.accent === 'pink' ? 'game-page--pink' : 'game-page--primary';
 const playBtnClass = game.accent === 'pink' ? 'btn--pink' : 'btn--primary';
 const transitionName = `game-cover-${game.slug}`;
-const otherGame = otherGames[0];
 const highlights = game.highlights ?? [];
 const todayKey = new Date().toISOString().slice(0, 10);
 
@@ -134,6 +133,9 @@ const gameSchema = {
   url: gamePageUrl,
   sameAs: game.playUrl,
   image: gameImageUrl,
+  screenshot: gameImageUrl,
+  datePublished: '2026-11-26',
+  dateModified: '2026-12-10',
   gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
   applicationCategory: 'GameApplication',
   operatingSystem: 'All',
@@ -148,12 +150,12 @@ const gameSchema = {
   author: {
     '@type': 'Organization',
     name: 'browsergame.fun',
-    url: siteUrl,
+    url: `${siteUrl}/`,
   },
   publisher: {
     '@type': 'Organization',
     name: 'browsergame.fun',
-    url: siteUrl,
+    url: `${siteUrl}/`,
   },
 };
 
@@ -180,8 +182,8 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
 ---
 
 <BaseLayout
-  title={`${game.title} — ${game.genre} | browsergame.fun`}
-  description={`${game.pitch} Play free in your browser with zero downloads.`}
+  title={`${game.title} — Guide & Leaderboard | browsergame.fun`}
+  description={`Play ${game.title} inline on browsergame.fun with full controls, strategy tips, and global leaderboards — zero downloads.`}
   ogImage={game.ogImage || '/images/og-home.webp'}
   ogImageAlt={game.thumbnailAlt || `${game.title} preview`}
   canonicalPath={`/games/${game.slug}/`}
@@ -265,7 +267,7 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
           </div>
         )}
 
-        <details class="game-stage__more">
+        <details class="game-stage__more" open>
           <summary>About {game.title}</summary>
           <p class="game-stage__about">{game.about}</p>
         </details>
@@ -285,6 +287,7 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
           width={game.thumbnailWidth || 960}
           height={game.thumbnailHeight || 720}
           loading="eager"
+          fetchpriority="high"
           decoding="async"
         />
 
@@ -438,84 +441,84 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
       />
     </section>
 
-    {otherGame && (
-      <section class="other-game-section" aria-label="Other game">
+    {otherGames.length > 0 && (
+      <section class="other-game-section" aria-label="Other games">
         <h2>Also on browsergame.fun</h2>
         <div class="other-game-wrap">
-          <GameCard game={otherGame} staggerIndex={0} headingLevel="h3" />
+          {otherGames.map((sibling) => (
+            <GameCard game={sibling} staggerIndex={0} headingLevel="h3" />
+          ))}
         </div>
       </section>
     )}
   </article>
 
-  {isLive && (
-    <script>
-      const stageCard = document.getElementById('stage-card');
-      const stage = document.getElementById('game-stage');
-      const playBtn = document.getElementById('play-btn');
-      const stageTrigger = document.getElementById('stage-play-trigger');
-      const toolbar = document.getElementById('embed-toolbar');
-      const restartBtn = document.getElementById('restart-btn');
-      const expandBtn = document.getElementById('expand-btn');
-      const fullscreenBtn = document.getElementById('fullscreen-btn');
-      let iframeEl: HTMLIFrameElement | null = null;
-      let launched = false;
+  <script>
+    const stageCard = document.getElementById('stage-card');
+    const stage = document.getElementById('game-stage');
+    const playBtn = document.getElementById('play-btn');
+    const stageTrigger = document.getElementById('stage-play-trigger');
+    const toolbar = document.getElementById('embed-toolbar');
+    const restartBtn = document.getElementById('restart-btn');
+    const expandBtn = document.getElementById('expand-btn');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    let iframeEl: HTMLIFrameElement | null = null;
+    let launched = false;
 
-      if (stage && (playBtn || stageTrigger)) {
-        const playUrl = stage.dataset.playUrl || '';
-        const embedUrl = playUrl ? (playUrl.includes('?') ? `${playUrl}&embed=1` : `${playUrl}?embed=1`) : '';
-        const gameTitle = stage.dataset.gameTitle || 'Game';
+    const playUrl = stage?.dataset.playUrl || '';
+    if (stage && playUrl && (playBtn || stageTrigger)) {
+      const embedUrl = playUrl.includes('?') ? `${playUrl}&embed=1` : `${playUrl}?embed=1`;
+      const gameTitle = stage.dataset.gameTitle || 'Game';
 
-        const launchInline = () => {
-          if (!embedUrl) return;
-          if (launched && iframeEl) {
-            stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            iframeEl.focus();
-            return;
-          }
-          launched = true;
-          stage.innerHTML = '';
-          iframeEl = document.createElement('iframe');
-          iframeEl.className = 'game-stage__iframe';
-          iframeEl.src = embedUrl;
-          iframeEl.title = `${gameTitle} playable game`;
-          iframeEl.allow = 'fullscreen; gamepad; autoplay';
-          iframeEl.allowFullscreen = true;
-          stage.appendChild(iframeEl);
-
-          stageCard?.classList.add('game-stage-card--expanded');
-          if (toolbar) toolbar.hidden = false;
-          if (playBtn) {
-            playBtn.textContent = 'Playing Inline';
-            playBtn.setAttribute('aria-pressed', 'true');
-          }
+      const launchInline = () => {
+        if (!embedUrl) return;
+        if (launched && iframeEl) {
+          stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           iframeEl.focus();
-        };
+          return;
+        }
+        launched = true;
+        stage.innerHTML = '';
+        iframeEl = document.createElement('iframe');
+        iframeEl.className = 'game-stage__iframe';
+        iframeEl.src = embedUrl;
+        iframeEl.title = `${gameTitle} playable game`;
+        iframeEl.allow = 'fullscreen; gamepad; autoplay';
+        iframeEl.allowFullscreen = true;
+        stage.appendChild(iframeEl);
 
-        playBtn?.addEventListener('click', launchInline);
-        stageTrigger?.addEventListener('click', launchInline);
+        stageCard?.classList.add('game-stage-card--expanded');
+        if (toolbar) toolbar.hidden = false;
+        if (playBtn) {
+          playBtn.textContent = 'Playing Inline';
+          playBtn.setAttribute('aria-pressed', 'true');
+        }
+        iframeEl.focus();
+      };
 
-        restartBtn?.addEventListener('click', () => {
-          if (iframeEl && embedUrl) {
-            iframeEl.src = embedUrl;
-          }
-        });
+      playBtn?.addEventListener('click', launchInline);
+      stageTrigger?.addEventListener('click', launchInline);
 
-        expandBtn?.addEventListener('click', () => {
-          if (!stageCard) return;
-          const expanded = stageCard.classList.toggle('game-stage-card--expanded');
-          expandBtn.textContent = expanded ? 'Compact View' : 'Theatre View';
-          expandBtn.setAttribute('aria-pressed', String(expanded));
-        });
+      restartBtn?.addEventListener('click', () => {
+        if (iframeEl && embedUrl) {
+          iframeEl.src = embedUrl;
+        }
+      });
 
-        fullscreenBtn?.addEventListener('click', () => {
-          if (document.fullscreenElement) {
-            document.exitFullscreen().catch(() => {});
-          } else {
-            stage.requestFullscreen?.().catch(() => {});
-          }
-        });
-      }
-    </script>
-  )}
+      expandBtn?.addEventListener('click', () => {
+        if (!stageCard) return;
+        const expanded = stageCard.classList.toggle('game-stage-card--expanded');
+        expandBtn.textContent = expanded ? 'Compact View' : 'Theatre View';
+        expandBtn.setAttribute('aria-pressed', String(expanded));
+      });
+
+      fullscreenBtn?.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          stage.requestFullscreen?.().catch(() => {});
+        }
+      });
+    }
+  </script>
 </BaseLayout>

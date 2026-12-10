@@ -15,6 +15,7 @@ interface Props {
   type?: 'website' | 'article';
   keywords?: string[];
   noindex?: boolean;
+  nofollow?: boolean;
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
 }
 
@@ -26,6 +27,7 @@ const {
   canonicalPath = Astro.url.pathname,
   type = 'website',
   noindex = false,
+  nofollow = true,
   keywords = [
     'browser games',
     'free browser games',
@@ -54,7 +56,9 @@ const canonicalUrl = new URL(normalizedPath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 const effectiveOgAlt = ogImageAlt || title;
 const robotsContent = noindex
-  ? 'noindex, nofollow'
+  ? nofollow
+    ? 'noindex, nofollow'
+    : 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 // Base website & organization structured data
@@ -92,7 +96,12 @@ const pageSchemas = Array.isArray(jsonLd)
       <meta name="keywords" content={keywords.join(', ')} />
     )}
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="preconnect" href="https://api.browsergame.fun" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#12352B" />
 

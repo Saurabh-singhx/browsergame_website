@@ -497,8 +497,8 @@ main {
 
   @keyframes card-rise {
     from {
-      opacity: 0;
-      transform: translateY(14px);
+      opacity: 1;
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -1027,7 +1027,9 @@ main {
 }
 
 .other-game-wrap {
-  max-width: 654px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
 }
 
 .info-panel--full {

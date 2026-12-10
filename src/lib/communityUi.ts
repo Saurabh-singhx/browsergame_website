@@ -14,9 +14,9 @@ interface BoardTabConfig {
 }
 
 const TARGET_META: Record<string, { label: string; href: string }> = {
-  'stickman-duel': { label: 'Stickman Duel', href: '/games/stickman-duel' },
-  'void-parry': { label: 'Void Parry', href: '/games/void-parry' },
-  'robo-climb': { label: 'Robo Climb', href: '/games/robo-climb' },
+  'stickman-duel': { label: 'Stickman Duel', href: '/games/stickman-duel/' },
+  'void-parry': { label: 'Void Parry', href: '/games/void-parry/' },
+  'robo-climb': { label: 'Robo Climb', href: '/games/robo-climb/' },
   portal: { label: 'Arcade', href: '/' },
 };
 
