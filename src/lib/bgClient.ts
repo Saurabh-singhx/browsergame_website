@@ -42,7 +42,7 @@ export class BgClient {
       ...init,
       credentials: 'include',
       headers: {
-        'Content-Type': 'application/json',
+        ...(init?.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...init?.headers,
       },
     });
