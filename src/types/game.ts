@@ -33,6 +33,31 @@ export interface TechSpecItem {
   value: string;
 }
 
+export interface TrailerInfo {
+  mp4: string;
+  webm: string;
+  poster: string;
+  name: string;
+  description: string;
+  duration: string;
+  uploadDate: string;
+  caption?: string;
+}
+
+export interface ScreenshotItem {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  width?: number;
+  height?: number;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface GameEntry {
   slug: string;
   title: string;
@@ -48,7 +73,16 @@ export interface GameEntry {
     title: string;
     items: ContentItem[];
   };
+  featureChips?: {
+    title: string;
+    tag?: string;
+    lead?: string;
+    items: { label: string; highlight?: boolean }[];
+  };
   techSpecs?: TechSpecItem[];
+  trailer?: TrailerInfo;
+  screenshots?: ScreenshotItem[];
+  faqs?: FaqItem[];
   highlights?: string[];
   mobile: boolean;
   playUrl: string;

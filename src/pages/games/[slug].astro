@@ -74,6 +74,9 @@ const leaderboardTabs: BoardTab[] =
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://browsergame.fun';
 const gamePageUrl = `${siteUrl}/games/${game.slug}/`;
 const gameImageUrl = `${siteUrl}${game.ogImage || game.thumbnail}`;
+const screenshots = game.screenshots ?? [];
+const faqs = game.faqs ?? [];
+const trailer = game.trailer;
 
 const gameKeywordsMap: Record<string, string[]> = {
   'stickman-duel': [
@@ -133,9 +136,12 @@ const gameSchema = {
   url: gamePageUrl,
   sameAs: game.playUrl,
   image: gameImageUrl,
-  screenshot: gameImageUrl,
+  screenshot:
+    screenshots.length > 0
+      ? [gameImageUrl, ...screenshots.map((shot) => `${siteUrl}${shot.src}`)]
+      : gameImageUrl,
   datePublished: '2026-11-26',
-  dateModified: '2026-12-10',
+  dateModified: '2026-12-15',
   gamePlatform: ['Web Browser', 'Desktop', 'Mobile'],
   applicationCategory: 'GameApplication',
   operatingSystem: 'All',
@@ -178,7 +184,41 @@ const breadcrumbsSchema = {
   ],
 };
 
-const pageSchemas = [gameSchema, breadcrumbsSchema];
+const videoSchema = trailer
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: trailer.name,
+      description: trailer.description,
+      thumbnailUrl: `${siteUrl}${trailer.poster}`,
+      uploadDate: trailer.uploadDate,
+      duration: trailer.duration,
+      contentUrl: `${siteUrl}${trailer.mp4}`,
+    }
+  : null;
+
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
+
+const pageSchemas = [
+  gameSchema,
+  breadcrumbsSchema,
+  ...(videoSchema ? [videoSchema] : []),
+  ...(faqSchema ? [faqSchema] : []),
+];
 ---
 
 <BaseLayout
@@ -274,25 +314,46 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
       </div>
 
       <div
-        class="game-stage__media"
+        class={`game-stage__media${trailer ? ' game-stage__media--video' : ''}`}
         id="game-stage"
         data-play-url={isLive ? game.playUrl : ''}
         data-game-title={game.title}
         style={`view-transition-name: ${transitionName};`}
       >
-        <img
-          class="game-stage__cover-img"
-          src={game.thumbnail}
-          alt={game.thumbnailAlt}
-          width={game.thumbnailWidth || 960}
-          height={game.thumbnailHeight || 720}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+        {trailer ? (
+          <video
+            class="game-stage__video"
+            id="stage-video"
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={trailer.poster}
+            width="1280"
+            height="720"
+            aria-label={`${game.title} gameplay trailer`}
+          >
+            <source src={trailer.mp4} type="video/mp4" />
+            <source src={trailer.webm} type="video/webm" />
+          </video>
+        ) : (
+          <img
+            class="game-stage__cover-img"
+            src={game.thumbnail}
+            alt={game.thumbnailAlt}
+            width={game.thumbnailWidth || 960}
+            height={game.thumbnailHeight || 720}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        )}
 
         {isLive && (
-          <div class="game-stage__overlay">
+          <div class={`game-stage__overlay${trailer ? ' game-stage__overlay--corner' : ''}`}>
+            {trailer?.caption && <span class="game-stage__reel-badge">{trailer.caption}</span>}
             <button type="button" class="stage-preview-trigger" id="stage-play-trigger" aria-label={`Play ${game.title} inline`}>
               <span class="stage-preview-trigger__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 15 15" fill="currentColor">
@@ -413,6 +474,50 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
         </div>
       )}
 
+      {screenshots.length > 0 && (
+        <div class="info-panel info-panel--full" id="gallery">
+          <div class="info-panel__header">
+            <h2>Gameplay Screenshots</h2>
+            <span class="info-panel__tag">{screenshots.length} captures</span>
+          </div>
+          <div class="screenshot-grid">
+            {screenshots.map((shot) => (
+              <figure class="screenshot-card">
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width || 1280}
+                  height={shot.height || 720}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <strong>{shot.title}</strong>
+                  <span>{shot.caption}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {game.featureChips && (
+        <div class="info-panel info-panel--full">
+          <div class="info-panel__header">
+            <h2>{game.featureChips.title}</h2>
+            {game.featureChips.tag && <span class="info-panel__tag">{game.featureChips.tag}</span>}
+          </div>
+          {game.featureChips.lead && <p class="info-panel__lead">{game.featureChips.lead}</p>}
+          <div class="feature-chips-grid">
+            {game.featureChips.items.map((chip) => (
+              <span class={`feature-chip${chip.highlight ? ' feature-chip--highlight' : ''}`}>
+                {chip.label}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
       {game.techSpecs && game.techSpecs.length > 0 && (
         <div class="info-panel info-panel--full">
           <div class="info-panel__header">
@@ -425,6 +530,23 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
                 <span class="tech-spec-label">{spec.label}</span>
                 <span class="tech-spec-value">{spec.value}</span>
               </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {faqs.length > 0 && (
+        <div class="info-panel info-panel--full" id="faq">
+          <div class="info-panel__header">
+            <h2>Frequently Asked Questions</h2>
+            <span class="info-panel__tag">FAQ</span>
+          </div>
+          <div class="faq-list">
+            {faqs.map((item, idx) => (
+              <details class="faq-item" open={idx === 0}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
             ))}
           </div>
         </div>
@@ -456,6 +578,7 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
   <script>
     const stageCard = document.getElementById('stage-card');
     const stage = document.getElementById('game-stage');
+    const stageVideo = document.getElementById('stage-video') as HTMLVideoElement | null;
     const playBtn = document.getElementById('play-btn');
     const stageTrigger = document.getElementById('stage-play-trigger');
     const toolbar = document.getElementById('embed-toolbar');
@@ -464,6 +587,49 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
     const fullscreenBtn = document.getElementById('fullscreen-btn');
     let iframeEl: HTMLIFrameElement | null = null;
     let launched = false;
+
+    if (stageVideo) {
+      const reducedMotion =
+        typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+      if (reducedMotion || saveData) {
+        stageVideo.autoplay = false;
+        stageVideo.pause();
+      } else {
+        let userPaused = false;
+        let autoPausing = false;
+        let inView = true;
+        const syncVideoPlayback = () => {
+          if (launched || !inView || document.hidden) {
+            if (!stageVideo.paused) {
+              autoPausing = true;
+              stageVideo.pause();
+              autoPausing = false;
+            }
+          } else if (!userPaused && stageVideo.paused) {
+            void stageVideo.play().catch(() => {});
+          }
+        };
+        stageVideo.addEventListener('pause', () => {
+          if (!autoPausing && !launched && inView && !document.hidden) userPaused = true;
+        });
+        stageVideo.addEventListener('play', () => {
+          userPaused = false;
+        });
+        if (typeof IntersectionObserver === 'function') {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              inView = entries[0]?.isIntersecting ?? true;
+              syncVideoPlayback();
+            },
+            { threshold: 0.15 }
+          );
+          observer.observe(stageVideo);
+        }
+        document.addEventListener('visibilitychange', syncVideoPlayback);
+        syncVideoPlayback();
+      }
+    }
 
     const playUrl = stage?.dataset.playUrl || '';
     if (stage && playUrl && (playBtn || stageTrigger)) {
@@ -478,6 +644,7 @@ const pageSchemas = [gameSchema, breadcrumbsSchema];
           return;
         }
         launched = true;
+        stageVideo?.pause();
         stage.innerHTML = '';
         iframeEl = document.createElement('iframe');
         iframeEl.className = 'game-stage__iframe';

@@ -330,6 +330,80 @@
       "Online 1v1",
       "Boss Rush"
     ],
+    "trailer": {
+      "mp4": "/media/stickman-duel/duel-trailer.mp4",
+      "webm": "/media/stickman-duel/duel-trailer.webm",
+      "poster": "/media/stickman-duel/duel-trailer-poster.webp",
+      "name": "Stickman Duel — 2D Sword Parry, Specials & Finisher Gameplay",
+      "description": "Watch Stickman Duel combat gameplay featuring timed sword parries, Aerial Lasers, Eclipse Iaijutsu, and Tempest Thunder finishers across parallax stages.",
+      "duration": "PT9S",
+      "uploadDate": "2026-12-06T00:00:00Z",
+      "caption": "Combat Showcase · Parry Deflects, Aerial Lasers & Tempest Thunder"
+    },
+    "screenshots": [
+      {
+        "src": "/media/stickman-duel/duel-parry.webp",
+        "alt": "Duskblade parrying an Ash Ronin sword slash with golden sparks on Ash Plain",
+        "title": "Parry Deflect — Ash Plain",
+        "caption": "Timed parries freeze impact and stagger attackers for guaranteed counters",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/stickman-duel/duel-finisher-thunder.webp",
+        "alt": "Tempest Thunder finisher lightning strike on Moonlit Spire",
+        "title": "Tempest Thunder — Moonlit Spire",
+        "caption": "Multi-beat storm finisher slashing across a rain-soaked midnight skyline",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/stickman-duel/duel-finisher-eclipse.webp",
+        "alt": "Eclipse Iaijutsu finisher against Vesper in Dusk Dunes",
+        "title": "Eclipse Iaijutsu — Dusk Dunes",
+        "caption": "Instant draw-cut finisher colliding against Vesper's eclipse blade",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/stickman-duel/duel-slab-hazard.webp",
+        "alt": "Stone coffin slab hazard erupting in Sunken Hall against Casket Warden",
+        "title": "Coffin-Slab Hazards — Sunken Hall",
+        "caption": "Telegraphed stone slabs burst from the temple floor to punish static footing",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/stickman-duel/duel-special-lasers.webp",
+        "alt": "Duskblade firing Aerial Lasers special at 100% meter",
+        "title": "Aerial Lasers Special (100% Meter)",
+        "caption": "Build special meter from clashes and parries to unleash screen-spanning specials",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/stickman-duel/duel-roster.webp",
+        "alt": "Duskblade facing Casket Warden with procedural spring cape physics",
+        "title": "Procedural Rigs & Spring Capes",
+        "caption": "Zero image or audio files — 100% procedural IK silhouettes and Web Audio foley",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I play Stickman Duel online with friends?",
+        "answer": "Click Host Room on the in-game menu to generate a 6-character room code and shareable invite link. Your friend enters the code to connect over peer-to-peer WebRTC lockstep."
+      },
+      {
+        "question": "Is Stickman Duel free to play without download?",
+        "answer": "Yes — Stickman Duel loads instantly in desktop and mobile browsers with zero downloads, zero external image or audio fetches, and no account required."
+      },
+      {
+        "question": "Does Stickman Duel support mobile touch and controllers?",
+        "answer": "Yes. Mobile devices get an adaptive virtual joystick and radial combat arc, and USB or Bluetooth gamepads work automatically for 1P or Local 2P."
+      }
+    ],
     "mobile": true,
     "playUrl": "https://stickmanduel.browsergame.fun/",
     "thumbnail": "/images/stickman-duel.webp",
@@ -419,8 +493,8 @@
         "description": "Eight consecutive parries ignite Awakened form for 10 seconds — doubling score and upgrading every Block into a full Parry."
       },
       {
-        "title": "9 Distinct Projectile Types",
-        "description": "Deflect asteroids, traffic cones, tires, signs, shards, barrels, hydrants, heavy meteors, and 5.0× Void Cores."
+        "title": "17 Distinct Projectile Types",
+        "description": "Deflect asteroids, traffic cones, tires, stop signs, shards, barrels, hydrants, heavy meteors, anvils, jet turbines, plasma sawblades, cryo lances, drones, Void Prisms, and 5.0× Void Cores."
       },
       {
         "title": "Audio & Input Calibration",
@@ -475,6 +549,104 @@
       "5 Arenas",
       "8-Streak Awaken",
       "Mobile Ready"
+    ],
+    "featureChips": {
+      "title": "17 Incoming Projectile Types",
+      "tag": "17 objects",
+      "lead": "Each incoming object carries distinct travel curves, speed multipliers, and damage profiles as your run escalates.",
+      "items": [
+        { "label": "Asteroid" },
+        { "label": "Traffic Cone" },
+        { "label": "Car Tire" },
+        { "label": "Stop Sign" },
+        { "label": "Satellite Shard" },
+        { "label": "Steel Barrel (Heavy)" },
+        { "label": "Fire Hydrant (Heavy)" },
+        { "label": "Heavy Meteor (Heavy)" },
+        { "label": "Volcanic Anvil" },
+        { "label": "Jet Turbine" },
+        { "label": "Plasma Sawblade" },
+        { "label": "Cyber Vending" },
+        { "label": "Cryo Lance" },
+        { "label": "Hunter Drone" },
+        { "label": "Orbital Relay" },
+        { "label": "Void Prism" },
+        { "label": "Void Core (5.0× Pts)", "highlight": true }
+      ]
+    },
+    "trailer": {
+      "mp4": "/media/void-parry/void-trailer.mp4",
+      "webm": "/media/void-parry/void-trailer.webm",
+      "poster": "/media/void-parry/void-trailer-poster.webp",
+      "name": "Void Parry — 3D Timing Parry & Awakened Overdrive Gameplay",
+      "description": "Watch Void Parry gameplay across Deep Void, Neon Rooftop, and Arctic Outpost featuring timed parries, shrinking cyan rings, and the 8-parry Awakened Overdrive.",
+      "duration": "PT8S",
+      "uploadDate": "2026-12-06T00:00:00Z",
+      "caption": "Live Gameplay Reel · Parry Combos, 8-Streak Awakened & Void Core Impacts"
+    },
+    "screenshots": [
+      {
+        "src": "/media/void-parry/void-parry-core.webp",
+        "alt": "Void Parry hero landing a golden Void Core parry impact frame in Deep Void",
+        "title": "Deep Void — Void Core Impact",
+        "caption": "5.0× point Void Cores trigger gold impact frames and heavy hit-stop",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/void-parry/void-awakened.webp",
+        "alt": "Awakened form glowing cyan aura surrounded by void particles in Void Parry",
+        "title": "Awakened Form (8-Streak)",
+        "caption": "10-second 2× score overdrive with automatic Block-to-Parry conversion",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/void-parry/arena-rooftop.webp",
+        "alt": "Void Parry Neon Rooftop skyline arena with incoming meteor and timing ring",
+        "title": "Neon Rooftop",
+        "caption": "Rain-slicked city pad ringed by glowing skyscraper windows",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/void-parry/arena-desert.webp",
+        "alt": "Void Parry Red Canyon desert dusk arena during an incoming projectile swing",
+        "title": "Red Canyon",
+        "caption": "Dusk sandstone monoliths and warm atmospheric horizon haze",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/void-parry/arena-overpass.webp",
+        "alt": "Void Parry Storm Overpass highway deck under lightning clouds",
+        "title": "Storm Overpass",
+        "caption": "Lightning-lit elevated highway platform amidst heavy storm clouds",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/void-parry/arena-arctic.webp",
+        "alt": "Void Parry Arctic Outpost frozen platform beneath aurora skies",
+        "title": "Arctic Outpost",
+        "caption": "Frozen polar research pad beneath shimmering emerald auroras",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you play Void Parry?",
+        "answer": "Move across the arena with WASD or Arrow keys (or the left touch joystick on mobile) and press Space, J, Left Click, or Smash right as the shrinking cyan timing ring meets an incoming projectile."
+      },
+      {
+        "question": "Is Void Parry free and playable on mobile?",
+        "answer": "Yes — Void Parry runs free in modern desktop and mobile browsers with zero downloads, fullscreen landscape support, touch controls, and global arena leaderboards."
+      },
+      {
+        "question": "How does Awakened mode trigger?",
+        "answer": "Land 8 consecutive Parries without blocking, whiffing, or missing to charge the 8-segment ring and ignite Awakened form for 10 seconds."
+      }
     ],
     "mobile": true,
     "playUrl": "https://voidparry.browsergame.fun/",
@@ -757,6 +929,64 @@
       "10 Towers",
       "Daily Seed",
       "Ghost Replays"
+    ],
+    "trailer": {
+      "mp4": "/media/robo-climb/climb-trailer.mp4",
+      "webm": "/media/robo-climb/climb-trailer.webm",
+      "poster": "/media/robo-climb/climb-trailer-poster.webp",
+      "name": "Robo Climb — 3D Neon Tower Platformer Gameplay",
+      "description": "Watch VOLT scale 3D neon towers with variable jumps, air dashes, bounce spring pads, and moving glass terraces in Robo Climb.",
+      "duration": "PT9S",
+      "uploadDate": "2026-12-06T00:00:00Z",
+      "caption": "Ascent Reel · 60 Hz Rapier3D, Bounce Pads & Air-Dash Chains"
+    },
+    "screenshots": [
+      {
+        "src": "/media/robo-climb/climb-first-steps.webp",
+        "alt": "VOLT leaping between neon metal and glass ledges in Level 01 First Steps",
+        "title": "Level 01: First Steps",
+        "caption": "Learn variable jump height, coyote time, and air dash fundamentals",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/robo-climb/climb-glass-garden.webp",
+        "alt": "VOLT traversing kinetic moving glass terraces in Level 03 Glass Garden",
+        "title": "Level 03: Glass Garden",
+        "caption": "Oscillating glass terraces with live kinetic momentum transfer",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/robo-climb/climb-bounce-house.webp",
+        "alt": "VOLT approaching a neon green spring bounce pad in Level 06 Bounce House",
+        "title": "Level 06: Bounce House",
+        "caption": "High-altitude vertical chains launched from spring pads",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/media/robo-climb/climb-summit.webp",
+        "alt": "VOLT scaling the final multi-hazard spire in Level 10 The Summit",
+        "title": "Level 10: The Summit",
+        "caption": "All hazards combined in the final ascent — including fake checkpoint traps",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is Robo Climb free to play in the browser?",
+        "answer": "Yes — Robo Climb runs free at 60 FPS in desktop and mobile browsers with zero downloads, zero external texture or audio fetches, and no sign-up required."
+      },
+      {
+        "question": "Does Robo Climb save my best times and ghost replays?",
+        "answer": "Yes. Personal-best heights, clear times, par badges, and translucent ghost replays are saved per tower locally, and top clears sync to global leaderboards."
+      },
+      {
+        "question": "How does the Daily Challenge Tower work?",
+        "answer": "Every day at 00:00 UTC a deterministic seed generates a fresh procedural tower shared by all players worldwide."
+      }
     ],
     "mobile": true,
     "playUrl": "https://roboclimb.browsergame.fun/",
