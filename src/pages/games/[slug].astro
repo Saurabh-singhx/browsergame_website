@@ -624,13 +624,13 @@ const pageSchemas = [
 
     const playUrl = stage?.dataset.playUrl || '';
     if (stage && playUrl && (playBtn || stageTrigger)) {
-      const embedUrl = playUrl.includes('?') ? `${playUrl}&embed=1` : `${playUrl}?embed=1`;
+      const embedUrl = playUrl.includes('?') ? `${playUrl}&embed=1&autoplay=1` : `${playUrl}?embed=1&autoplay=1`;
       const gameTitle = stage.dataset.gameTitle || 'Game';
 
       const launchInline = () => {
         if (!embedUrl) return;
         if (launched && iframeEl) {
-          stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          (stageCard ?? stage).scrollIntoView({ behavior: 'smooth', block: 'start' });
           iframeEl.focus();
           return;
         }
@@ -642,7 +642,6 @@ const pageSchemas = [
         iframeEl.src = embedUrl;
         iframeEl.title = `${gameTitle} playable game`;
         iframeEl.allow = 'fullscreen; gamepad; autoplay';
-        iframeEl.allowFullscreen = true;
         stage.appendChild(iframeEl);
 
         stageCard?.classList.add('game-stage-card--expanded');
@@ -651,6 +650,7 @@ const pageSchemas = [
           playBtn.textContent = 'Playing Inline';
           playBtn.setAttribute('aria-pressed', 'true');
         }
+        (stageCard ?? stage).scrollIntoView({ behavior: 'smooth', block: 'start' });
         iframeEl.focus();
       };
 
