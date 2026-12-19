@@ -81,36 +81,33 @@ const highlights = game.highlights ?? [];
       )}
 
       <div class="game-card__footer">
-        {isLive && game.playUrl ? (
+        {isLive ? (
           <a
             class={`btn ${ctaBtnClass} game-card__open-btn`}
-            href={game.playUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${game.title} in a new tab`}
+            href={detailsUrl}
+            data-astro-prefetch="hover"
+            aria-label={`Play ${game.title}`}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
               <path d="M2.5 1.8L12 7L2.5 12.2V1.8Z" />
             </svg>
-            Open Game
-            <svg width="13" height="13" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 7.5V12H3V4H7.5M9.5 2.5H13V6M6.5 8.5L13 2" />
-            </svg>
+            Play Game
           </a>
         ) : (
-          <span class="badge badge--dev">Coming soon</span>
+          <>
+            <span class="badge badge--dev">Coming soon</span>
+            <a
+              class="btn btn--surface game-card__details-btn"
+              href={detailsUrl}
+              data-astro-prefetch="hover"
+            >
+              Controls & Guide
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7H11M8 4L11 7L8 10" />
+              </svg>
+            </a>
+          </>
         )}
-
-        <a
-          class="btn btn--surface game-card__details-btn"
-          href={detailsUrl}
-          data-astro-prefetch="hover"
-        >
-          Controls & Guide
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 7H11M8 4L11 7L8 10" />
-          </svg>
-        </a>
       </div>
     </div>
   </div>
